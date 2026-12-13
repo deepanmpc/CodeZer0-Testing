@@ -1,0 +1,10 @@
+TC-ID,Truth-ID,Repo,Runs,Passes,PassRate,Stability,FlipFlops,Flag
+TC-REPO-03,GT-RO-02,oracle,5,5,1.000,0.850,file:shoplite/db.py; file:shoplite/main.py,
+TC-REPO-04,GT-RO-05,oracle,5,1,0.200,0.471,fact:in-memory; file:requirements.txt; file:shoplite/api/routes.py; file:shoplite/main.py; fn:reset; fn:seed; missing-class:MongoDB; missing-class:MySQL; missing-class:PostgreSQL; missing-class:SQLite,inconsistent – investigate
+TC-FILE-03,GT-FL-02,oracle,5,5,1.000,1.000,,
+TC-FILE-04,GT-FN-01,oracle,5,5,1.000,0.880,file:shoplite/services/pricing.py,
+TC-XFILE-04,GT-XF-01,oracle,5,5,1.000,0.900,class:OrderService; file:shoplite/utils/validators.py,
+TC-XFILE-05,GT-XF-08,oracle,5,5,1.000,0.950,file:shoplite/services/orders.py,
+TC-DEP-03,GT-DP-01,oracle,5,5,1.000,1.000,,
+TC-DEP-04,GT-DP-02,oracle,5,5,1.000,0.787,class:InMemoryDatabase; fn:seed,
+TC-FUP-05,GT-TR-01,oracle,5,1,0.200,0.620,fact:orders.calculate_total; fact:pricing.calculate_total; file:shoplite/services/orders.py; file:shoplite/services/pricing.py,inconsistent – investigate

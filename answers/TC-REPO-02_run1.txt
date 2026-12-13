@@ -1,0 +1,13 @@
+I’ll inspect the repository’s src/smolagents files and rank them by line count.
+
+
+Checked its playbooks
+
+Ran
+/bin/zsh -lc 'git status --short && rg --files …
+The three largest files under src/smolagents are:
+
+src/smolagents/models.py — 2,327 lines
+src/smolagents/agents.py — 1,815 lines
+src/smolagents/local_python_executor.py — 1,796 lines
+19s

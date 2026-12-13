@@ -1,0 +1,17 @@
+Real test repository (huggingface/smolagents) - pin record
+Repository URL: https://github.com/huggingface/smolagents
+Release tag: none (git describe at the pinned commit: v1.0.0-970-gcc46784)
+Full commit hash: cc4678498680a31d22755137c40b4d62e78c2ff1
+
+Oracle repository (shoplite) - pin record
+Repository URL: https://github.com/deepanmpc/code0-oracle-repo
+Release tag: none (no tag published)
+Full commit hash: 68f093821e091a8d70eea4cec77abd73285fee40
+
+Rules:
+- Pin exactly ONE release tag or commit and record it here and in docs/environment.md.
+- Do not update test-repo/ during the assessment, except for a deliberate, logged "repo changed"
+  regression test.
+- Pinning and verification are author tasks; these fields stay EMPTY until the author fills them.
+- The oracle commit is the tip of the published `main` branch of the oracle repo; it holds the
+  shoplite fixture and its ground truth.

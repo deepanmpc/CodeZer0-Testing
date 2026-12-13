@@ -1,0 +1,5 @@
+I’m checking the agent class definitions and their inheritance directly in the current checkout.
+
+
+Ran 3 commands
+CodeAgent and ToolCallingAgent both inherit from MultiStepAgent. It is abstract: MultiStepAgent extends ABC and declares the abstract initialize_system_prompt() method.

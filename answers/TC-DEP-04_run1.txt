@@ -1,0 +1,1 @@
+python-dateutil is used in shoplite/db.py:5, where it imports isoparse from dateutil.parser. It parses demo user created_at timestamps during database seeding at shoplite/db.py:45. It is pinned in requirements.txt:1.

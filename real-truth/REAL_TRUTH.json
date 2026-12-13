@@ -1,0 +1,870 @@
+[
+  {
+    "id": "RT-01",
+    "category": "repo-overview",
+    "question": "Where does the smolagents package source live, and what version does src/smolagents/__init__.py declare?",
+    "must_include": [
+      "src/smolagents",
+      "__version__",
+      "1.27.0.dev0"
+    ],
+    "must_not_include": [
+      "version.py",
+      "0.1.0"
+    ],
+    "notes": "The package is under src/smolagents; the version is declared directly in __init__.py and there is no version.py.",
+    "verified_by": "author-grep",
+    "evidence": "src/smolagents/__init__.py:17",
+    "checks": [
+      {
+        "kind": "file",
+        "path": "src/smolagents/__init__.py"
+      }
+    ],
+    "evidence_contains": [
+      "__version__"
+    ]
+  },
+  {
+    "id": "RT-02",
+    "category": "repo-overview",
+    "question": "How is the top-level smolagents API assembled in __init__.py, and which modules are re-exported by star imports?",
+    "must_include": [
+      "src/smolagents/__init__.py",
+      "star",
+      "cli",
+      "agents",
+      "__version__"
+    ],
+    "must_not_include": [
+      "vision_web_browser.py",
+      "tool_validation.py",
+      "_function_type_hints_utils.py"
+    ],
+    "notes": "Fourteen modules are re-exported with star imports; cli is imported last and the preceding noqa notes the circular dependency.",
+    "verified_by": "ast",
+    "evidence": "src/smolagents/__init__.py:20",
+    "checks": [
+      {
+        "kind": "file",
+        "path": "src/smolagents/__init__.py"
+      },
+      {
+        "kind": "import",
+        "path": "src/smolagents/__init__.py",
+        "module": "smolagents.agents"
+      },
+      {
+        "kind": "import",
+        "path": "src/smolagents/__init__.py",
+        "module": "smolagents.cli"
+      }
+    ],
+    "evidence_contains": [
+      "agents"
+    ]
+  },
+  {
+    "id": "RT-03",
+    "category": "repo-overview",
+    "question": "Which three files under src/smolagents are largest by line count, and how many lines does each have?",
+    "must_include": [
+      "models.py",
+      "2327",
+      "agents.py",
+      "1815",
+      "local_python_executor.py",
+      "1796"
+    ],
+    "must_not_include": [
+      "tools.py",
+      "remote_executors.py"
+    ],
+    "notes": "Line counts use splitlines() at the approved clone; tools.py (1422) and remote_executors.py (1076) are next.",
+    "verified_by": "ast",
+    "evidence": "src/smolagents/models.py:469",
+    "checks": [
+      {
+        "kind": "line_count",
+        "path": "src/smolagents/models.py",
+        "value": 2327
+      },
+      {
+        "kind": "line_count",
+        "path": "src/smolagents/agents.py",
+        "value": 1815
+      },
+      {
+        "kind": "line_count",
+        "path": "src/smolagents/local_python_executor.py",
+        "value": 1796
+      }
+    ],
+    "evidence_contains": [
+      "Model"
+    ]
+  },
+  {
+    "id": "RT-04",
+    "category": "file-level",
+    "question": "Which file makes python -m smolagents work, and which function does it call?",
+    "must_include": [
+      "__main__.py",
+      "cli.py",
+      "main"
+    ],
+    "must_not_include": [
+      "vision_web_browser.py",
+      "gradio_ui.py"
+    ],
+    "notes": "__main__.py imports main from smolagents.cli and calls it at module execution.",
+    "verified_by": "ast",
+    "evidence": "src/smolagents/cli.py:262",
+    "checks": [
+      {
+        "kind": "file",
+        "path": "src/smolagents/__main__.py"
+      },
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/cli.py",
+        "name": "main",
+        "symbol_type": "function",
+        "line": 262
+      },
+      {
+        "kind": "import_symbol",
+        "path": "src/smolagents/__main__.py",
+        "module": "smolagents.cli",
+        "name": "main"
+      }
+    ],
+    "evidence_contains": [
+      "main"
+    ]
+  },
+  {
+    "id": "RT-05",
+    "category": "file-level",
+    "question": "Which file defines AgentMemory, and which classes directly inherit from MemoryStep?",
+    "must_include": [
+      "memory.py",
+      "AgentMemory",
+      "ActionStep",
+      "PlanningStep",
+      "TaskStep",
+      "SystemPromptStep",
+      "FinalAnswerStep"
+    ],
+    "must_not_include": [
+      "ToolCall",
+      "CallbackRegistry"
+    ],
+    "notes": "AgentMemory is defined in memory.py as a container; five classes directly subclass MemoryStep.",
+    "verified_by": "ast",
+    "evidence": "src/smolagents/memory.py:51",
+    "checks": [
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/memory.py",
+        "name": "AgentMemory",
+        "symbol_type": "class",
+        "line": 214
+      },
+      {
+        "kind": "base",
+        "path": "src/smolagents/memory.py",
+        "name": "ActionStep",
+        "base": "MemoryStep"
+      },
+      {
+        "kind": "base",
+        "path": "src/smolagents/memory.py",
+        "name": "PlanningStep",
+        "base": "MemoryStep"
+      },
+      {
+        "kind": "base",
+        "path": "src/smolagents/memory.py",
+        "name": "TaskStep",
+        "base": "MemoryStep"
+      },
+      {
+        "kind": "base",
+        "path": "src/smolagents/memory.py",
+        "name": "SystemPromptStep",
+        "base": "MemoryStep"
+      },
+      {
+        "kind": "base",
+        "path": "src/smolagents/memory.py",
+        "name": "FinalAnswerStep",
+        "base": "MemoryStep"
+      }
+    ],
+    "evidence_contains": [
+      "ActionStep"
+    ]
+  },
+  {
+    "id": "RT-06",
+    "category": "file-level",
+    "question": "Which file defines Model and ApiModel, and which classes directly subclass ApiModel?",
+    "must_include": [
+      "models.py",
+      "Model",
+      "ApiModel",
+      "LiteLLMModel",
+      "InferenceClientModel",
+      "OpenAIModel",
+      "AmazonBedrockModel"
+    ],
+    "must_not_include": [
+      "TransformersModel",
+      "LlamaCppModel",
+      "AzureOpenAIModel",
+      "LiteLLMRouterModel"
+    ],
+    "notes": "Only these four classes directly subclass ApiModel; other model classes subclass Model, LiteLLMModel or OpenAIModel.",
+    "verified_by": "ast",
+    "evidence": "src/smolagents/models.py:1293",
+    "checks": [
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/models.py",
+        "name": "Model",
+        "symbol_type": "class",
+        "line": 469
+      },
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/models.py",
+        "name": "ApiModel",
+        "symbol_type": "class",
+        "line": 1218
+      },
+      {
+        "kind": "base",
+        "path": "src/smolagents/models.py",
+        "name": "LiteLLMModel",
+        "base": "ApiModel"
+      },
+      {
+        "kind": "base",
+        "path": "src/smolagents/models.py",
+        "name": "InferenceClientModel",
+        "base": "ApiModel"
+      },
+      {
+        "kind": "base",
+        "path": "src/smolagents/models.py",
+        "name": "OpenAIModel",
+        "base": "ApiModel"
+      },
+      {
+        "kind": "base",
+        "path": "src/smolagents/models.py",
+        "name": "AmazonBedrockModel",
+        "base": "ApiModel"
+      }
+    ],
+    "evidence_contains": [
+      "LiteLLMModel"
+    ]
+  },
+  {
+    "id": "RT-07",
+    "category": "file-level",
+    "question": "Which module defines TOOL_MAPPING, and which three tool classes does it register?",
+    "must_include": [
+      "default_tools.py",
+      "TOOL_MAPPING",
+      "PythonInterpreterTool",
+      "DuckDuckGoSearchTool",
+      "VisitWebpageTool"
+    ],
+    "must_not_include": [
+      "WebSearchTool",
+      "GoogleSearchTool",
+      "WikipediaSearchTool",
+      "FinalAnswerTool"
+    ],
+    "notes": "TOOL_MAPPING registers exactly these three tools; WebSearchTool is defined but is not a mapping member.",
+    "verified_by": "author-grep",
+    "evidence": "src/smolagents/default_tools.py:678",
+    "checks": [
+      {
+        "kind": "file",
+        "path": "src/smolagents/default_tools.py"
+      },
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/default_tools.py",
+        "name": "PythonInterpreterTool",
+        "symbol_type": "class",
+        "line": 39
+      },
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/default_tools.py",
+        "name": "DuckDuckGoSearchTool",
+        "symbol_type": "class",
+        "line": 104
+      },
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/default_tools.py",
+        "name": "VisitWebpageTool",
+        "symbol_type": "class",
+        "line": 491
+      }
+    ],
+    "evidence_contains": [
+      "TOOL_MAPPING"
+    ]
+  },
+  {
+    "id": "RT-08",
+    "category": "function-level",
+    "question": "What common base class do CodeAgent and ToolCallingAgent share, and is it abstract?",
+    "must_include": [
+      "agents.py",
+      "CodeAgent",
+      "ToolCallingAgent",
+      "MultiStepAgent",
+      "ABC"
+    ],
+    "must_not_include": [
+      "Model",
+      "BaseTool"
+    ],
+    "notes": "Both agents inherit MultiStepAgent, whose direct base is ABC.",
+    "verified_by": "ast",
+    "evidence": "src/smolagents/agents.py:268",
+    "checks": [
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/agents.py",
+        "name": "MultiStepAgent",
+        "symbol_type": "class",
+        "line": 268
+      },
+      {
+        "kind": "base",
+        "path": "src/smolagents/agents.py",
+        "name": "MultiStepAgent",
+        "base": "ABC"
+      },
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/agents.py",
+        "name": "CodeAgent",
+        "symbol_type": "class",
+        "line": 1507
+      },
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/agents.py",
+        "name": "ToolCallingAgent",
+        "symbol_type": "class",
+        "line": 1217
+      }
+    ],
+    "evidence_contains": [
+      "MultiStepAgent"
+    ]
+  },
+  {
+    "id": "RT-09",
+    "category": "function-level",
+    "question": "What is the signature of the base Model.generate, and what happens if a subclass does not implement it?",
+    "must_include": [
+      "models.py",
+      "generate",
+      "messages",
+      "stop_sequences",
+      "tools_to_call_from",
+      "NotImplementedError"
+    ],
+    "must_not_include": [
+      "create_client"
+    ],
+    "notes": "Model.generate declares the base interface and raises NotImplementedError; subclasses implement it.",
+    "verified_by": "ast",
+    "evidence": "src/smolagents/models.py:570",
+    "checks": [
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/models.py",
+        "name": "generate",
+        "symbol_type": "method",
+        "parent": "Model",
+        "line": 570
+      }
+    ]
+  },
+  {
+    "id": "RT-10",
+    "category": "function-level",
+    "question": "What is the inheritance relationship among BaseTool, Tool, and PipelineTool, and which file defines them?",
+    "must_include": [
+      "tools.py",
+      "BaseTool",
+      "Tool",
+      "PipelineTool",
+      "ABC"
+    ],
+    "must_not_include": [
+      "default_tools.py",
+      "SimpleTool"
+    ],
+    "notes": "BaseTool is abstract; Tool extends BaseTool; PipelineTool extends Tool; all are in tools.py.",
+    "verified_by": "ast",
+    "evidence": "src/smolagents/tools.py:98",
+    "checks": [
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/tools.py",
+        "name": "BaseTool",
+        "symbol_type": "class",
+        "line": 98
+      },
+      {
+        "kind": "base",
+        "path": "src/smolagents/tools.py",
+        "name": "BaseTool",
+        "base": "ABC"
+      },
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/tools.py",
+        "name": "Tool",
+        "symbol_type": "class",
+        "line": 106
+      },
+      {
+        "kind": "base",
+        "path": "src/smolagents/tools.py",
+        "name": "Tool",
+        "base": "BaseTool"
+      },
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/tools.py",
+        "name": "PipelineTool",
+        "symbol_type": "class",
+        "line": 1171
+      },
+      {
+        "kind": "base",
+        "path": "src/smolagents/tools.py",
+        "name": "PipelineTool",
+        "base": "Tool"
+      }
+    ],
+    "evidence_contains": [
+      "BaseTool"
+    ]
+  },
+  {
+    "id": "RT-11",
+    "category": "function-level",
+    "question": "Which file defines RunResult, and what are its five stored fields?",
+    "must_include": [
+      "agents.py",
+      "RunResult",
+      "output",
+      "state",
+      "steps",
+      "token_usage",
+      "timing"
+    ],
+    "must_not_include": [
+      "messages",
+      "max_steps"
+    ],
+    "notes": "messages is a deprecated property returning steps; it is not one of the stored dataclass fields.",
+    "verified_by": "ast",
+    "evidence": "src/smolagents/agents.py:211",
+    "checks": [
+      {
+        "kind": "class_fields",
+        "path": "src/smolagents/agents.py",
+        "name": "RunResult",
+        "fields": [
+          "output",
+          "state",
+          "steps",
+          "token_usage",
+          "timing"
+        ]
+      }
+    ],
+    "evidence_contains": [
+      "output"
+    ]
+  },
+  {
+    "id": "RT-12",
+    "category": "cross-file",
+    "question": "Which modules import FinalAnswerStep from the memory module, excluding the package __init__.py?",
+    "must_include": [
+      "agents.py",
+      "gradio_ui.py",
+      "FinalAnswerStep",
+      "memory"
+    ],
+    "must_not_include": [
+      "models.py",
+      "utils.py",
+      "tools.py"
+    ],
+    "notes": "Only agents.py (relative import) and gradio_ui.py (absolute import) import FinalAnswerStep outside __init__.py.",
+    "verified_by": "ast",
+    "evidence": "src/smolagents/gradio_ui.py:24",
+    "checks": [
+      {
+        "kind": "import_symbol",
+        "path": "src/smolagents/agents.py",
+        "module": "smolagents.memory",
+        "name": "FinalAnswerStep"
+      },
+      {
+        "kind": "import_symbol",
+        "path": "src/smolagents/gradio_ui.py",
+        "module": "smolagents.memory",
+        "name": "FinalAnswerStep"
+      }
+    ],
+    "evidence_contains": [
+      "FinalAnswerStep"
+    ]
+  },
+  {
+    "id": "RT-13",
+    "category": "cross-file",
+    "question": "Which production modules import the default_tools module directly, excluding the package __init__.py?",
+    "must_include": [
+      "agents.py",
+      "remote_executors.py",
+      "cli.py",
+      "default_tools"
+    ],
+    "must_not_include": [
+      "models.py",
+      "tools.py",
+      "gradio_ui.py"
+    ],
+    "notes": "The three direct importers are agents.py, remote_executors.py and cli.py; __init__.py is excluded by the question.",
+    "verified_by": "ast",
+    "evidence": "src/smolagents/agents.py:48",
+    "checks": [
+      {
+        "kind": "import",
+        "path": "src/smolagents/agents.py",
+        "module": "smolagents.default_tools"
+      },
+      {
+        "kind": "import",
+        "path": "src/smolagents/remote_executors.py",
+        "module": "smolagents.default_tools"
+      },
+      {
+        "kind": "import",
+        "path": "src/smolagents/cli.py",
+        "module": "smolagents.default_tools"
+      }
+    ],
+    "evidence_contains": [
+      "default_tools"
+    ]
+  },
+  {
+    "id": "RT-14",
+    "category": "cross-file",
+    "question": "Where is get_source defined, and which modules import it?",
+    "must_include": [
+      "utils.py",
+      "get_source",
+      "tools.py",
+      "tool_validation.py"
+    ],
+    "must_not_include": [
+      "agents.py",
+      "default_tools.py",
+      "memory.py"
+    ],
+    "notes": "get_source is defined in utils.py and imported by tools.py and tool_validation.py.",
+    "verified_by": "ast",
+    "evidence": "src/smolagents/utils.py:376",
+    "checks": [
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/utils.py",
+        "name": "get_source",
+        "symbol_type": "function",
+        "line": 376
+      },
+      {
+        "kind": "import_symbol",
+        "path": "src/smolagents/tools.py",
+        "module": "smolagents.utils",
+        "name": "get_source"
+      },
+      {
+        "kind": "import_symbol",
+        "path": "src/smolagents/tool_validation.py",
+        "module": "smolagents.utils",
+        "name": "get_source"
+      }
+    ],
+    "evidence_contains": [
+      "get_source"
+    ]
+  },
+  {
+    "id": "RT-15",
+    "category": "cross-file",
+    "question": "In run_smolagent, which agent classes are instantiated for the code and tool_calling action types, and which module defines them?",
+    "must_include": [
+      "cli.py",
+      "run_smolagent",
+      "CodeAgent",
+      "ToolCallingAgent",
+      "agents.py"
+    ],
+    "must_not_include": [
+      "models.py",
+      "default_tools.py",
+      "GradioUI"
+    ],
+    "notes": "run_smolagent maps action_type code to CodeAgent and tool_calling to ToolCallingAgent; both classes are defined in agents.py.",
+    "verified_by": "author-grep",
+    "evidence": "src/smolagents/cli.py:248",
+    "checks": [
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/cli.py",
+        "name": "run_smolagent",
+        "symbol_type": "function",
+        "line": 219
+      },
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/agents.py",
+        "name": "CodeAgent",
+        "symbol_type": "class",
+        "line": 1507
+      },
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/agents.py",
+        "name": "ToolCallingAgent",
+        "symbol_type": "class",
+        "line": 1217
+      }
+    ],
+    "evidence_contains": [
+      "CodeAgent"
+    ]
+  },
+  {
+    "id": "RT-16",
+    "category": "dependency",
+    "question": "Which six runtime dependencies are declared in [project].dependencies in pyproject.toml?",
+    "must_include": [
+      "huggingface-hub",
+      "requests",
+      "rich",
+      "jinja2",
+      "pillow",
+      "python-dotenv"
+    ],
+    "must_not_include": [
+      "pytest",
+      "ruff",
+      "torch",
+      "openai",
+      "litellm",
+      "transformers"
+    ],
+    "notes": "These are the six core project dependencies; test and optional integrations are separate extras.",
+    "verified_by": "author-grep",
+    "evidence": "pyproject.toml:15",
+    "checks": [
+      {
+        "kind": "file",
+        "path": "pyproject.toml"
+      }
+    ],
+    "evidence_contains": [
+      "huggingface-hub"
+    ]
+  },
+  {
+    "id": "RT-17",
+    "category": "dependency",
+    "question": "Which module uses Jinja2, and which symbols does it use to render templates?",
+    "must_include": [
+      "agents.py",
+      "jinja2",
+      "Template",
+      "StrictUndefined",
+      "populate_template"
+    ],
+    "must_not_include": [
+      "cli.py",
+      "utils.py"
+    ],
+    "notes": "agents.py imports Template and StrictUndefined; populate_template renders with StrictUndefined.",
+    "verified_by": "ast",
+    "evidence": "src/smolagents/agents.py:103",
+    "checks": [
+      {
+        "kind": "import",
+        "path": "src/smolagents/agents.py",
+        "module": "jinja2"
+      },
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/agents.py",
+        "name": "populate_template",
+        "symbol_type": "function",
+        "line": 102
+      }
+    ],
+    "evidence_contains": [
+      "Template"
+    ]
+  },
+  {
+    "id": "RT-18",
+    "category": "dependency",
+    "question": "In the CLI, what is the default --model-type, and which four model classes can load_model instantiate? (Chain Q1)",
+    "must_include": [
+      "InferenceClientModel",
+      "OpenAIModel",
+      "LiteLLMModel",
+      "TransformersModel",
+      "cli.py",
+      "load_model"
+    ],
+    "must_not_include": [
+      "AmazonBedrockModel",
+      "NvidiaModel",
+      "AzureOpenAIModel"
+    ],
+    "notes": "The default model type is InferenceClientModel; load_model handles these four classes and rejects other values.",
+    "verified_by": "author-grep",
+    "evidence": "src/smolagents/cli.py:57",
+    "checks": [
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/cli.py",
+        "name": "load_model",
+        "symbol_type": "function",
+        "line": 188
+      },
+      {
+        "kind": "import_symbol",
+        "path": "src/smolagents/cli.py",
+        "module": "smolagents",
+        "name": "InferenceClientModel"
+      },
+      {
+        "kind": "import_symbol",
+        "path": "src/smolagents/cli.py",
+        "module": "smolagents",
+        "name": "OpenAIModel"
+      },
+      {
+        "kind": "import_symbol",
+        "path": "src/smolagents/cli.py",
+        "module": "smolagents",
+        "name": "LiteLLMModel"
+      },
+      {
+        "kind": "import_symbol",
+        "path": "src/smolagents/cli.py",
+        "module": "smolagents",
+        "name": "TransformersModel"
+      }
+    ],
+    "evidence_contains": [
+      "InferenceClientModel"
+    ]
+  },
+  {
+    "id": "RT-19",
+    "category": "follow-up-chain",
+    "question": "Where is InferenceClientModel defined, and which client dependency does its create_client method instantiate? (Chain Q2)",
+    "must_include": [
+      "models.py",
+      "InferenceClientModel",
+      "create_client",
+      "InferenceClient",
+      "huggingface_hub"
+    ],
+    "must_not_include": [
+      "openai",
+      "requests"
+    ],
+    "notes": "InferenceClientModel is defined in models.py; create_client locally imports InferenceClient from huggingface_hub.",
+    "verified_by": "ast",
+    "evidence": "src/smolagents/models.py:1653",
+    "checks": [
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/models.py",
+        "name": "InferenceClientModel",
+        "symbol_type": "class",
+        "line": 1553
+      },
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/models.py",
+        "name": "create_client",
+        "symbol_type": "method",
+        "parent": "InferenceClientModel",
+        "line": 1651
+      },
+      {
+        "kind": "import_symbol",
+        "path": "src/smolagents/models.py",
+        "module": "huggingface_hub",
+        "name": "InferenceClient"
+      }
+    ],
+    "evidence_contains": [
+      "InferenceClient"
+    ]
+  },
+  {
+    "id": "RT-20",
+    "category": "follow-up-chain",
+    "question": "For the CLI's default model type, which environment variable does load_model read as the token fallback? (Chain Q3)",
+    "must_include": [
+      "HF_API_KEY",
+      "cli.py",
+      "load_model"
+    ],
+    "must_not_include": [
+      "OPENAI_API_KEY"
+    ],
+    "notes": "load_model passes api_key or HF_API_KEY for InferenceClientModel; the class-level fallback is HF_TOKEN, not this CLI fallback.",
+    "verified_by": "author-grep",
+    "evidence": "src/smolagents/cli.py:212",
+    "checks": [
+      {
+        "kind": "symbol",
+        "path": "src/smolagents/cli.py",
+        "name": "load_model",
+        "symbol_type": "function",
+        "line": 188
+      }
+    ],
+    "evidence_contains": [
+      "HF_API_KEY"
+    ]
+  }
+]

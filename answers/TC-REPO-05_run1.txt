@@ -1,0 +1,7 @@
+The smolagents package source lives at:
+
+/Users/deepandee/Desktop/FRIGGA_Tester/test-repo/src/smolagents/
+
+src/smolagents/__init__.py declares version:
+
+1.27.0.dev0

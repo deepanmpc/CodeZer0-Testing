@@ -1,0 +1,5 @@
+shoplite.services.pricing.calculate_total has the signature:
+
+calculate_total(items: Sequence[LineItem], tax_rate: float = 0.07) -> float
+
+Its default tax rate is 0.07 (7%). pricing.py

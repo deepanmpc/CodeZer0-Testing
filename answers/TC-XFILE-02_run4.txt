@@ -1,0 +1,14 @@
+I’ll scan the repository’s production code for direct default_tools imports, excluding package __init__.py files, and verify the result against the working tree.
+
+
+Ran
+/bin/zsh -lc "git status --short && printf '%s\…
+
+Ran
+/bin/zsh -lc "sed -n '25,42p' src/smolagents/re…
+The production modules are:
+
+src/smolagents/remote_executors.py:34
+src/smolagents/cli.py:37
+src/smolagents/agents.py:48
+15s

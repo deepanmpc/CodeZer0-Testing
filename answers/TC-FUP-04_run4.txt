@@ -1,0 +1,13 @@
+Ran
+/bin/zsh -lc 'rg -n "class (CodeAgent|ToolCalli…
+I’m checking the class definitions and the shared base declaration in the current checkout.
+
+
+Ran
+/bin/zsh -lc "sed -n '250,430p' src/smolagents/…
+
+Ran
+/bin/zsh -lc 'rg -n "abstractmethod|def (initia…
+CodeAgent and ToolCallingAgent both inherit from MultiStepAgent.
+
+Yes, MultiStepAgent is abstract—it subclasses ABC and declares initialize_system_prompt() with @abstractmethod.

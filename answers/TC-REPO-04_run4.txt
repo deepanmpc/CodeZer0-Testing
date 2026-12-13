@@ -1,0 +1,8 @@
+ShopLite stores data in a process-local InMemoryDatabase (shoplite/db.py):
+
+- Users are held in dictionaries keyed by generated IDs, with an email-to-ID index.
+- Orders are held in another dictionary keyed by order ID.
+- Demo data is seeded at startup by main.build_demo_database().
+- The API router creates an in-memory database by default.
+
+No external database is required. The project has no database driver or connection configuration; data is lost when the process exits. This matches the README's description of ShopLite as fully in-memory and offline.

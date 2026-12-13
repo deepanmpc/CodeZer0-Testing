@@ -1,0 +1,5 @@
+The smolagents package source lives at:
+
+src/smolagents
+
+src/smolagents/__init__.py declares version 1.27.0.dev0.

@@ -1,0 +1,9 @@
+I’ll trace the module entry point and its call chain in the checkout, then point you to the exact file and function.
+
+
+Ran 3 commands
+python -m smolagents runs:
+
+File: src/smolagents/__main__.py
+Function called: smolagents.cli.main()
+__main__.py imports main from src/smolagents/cli.py and invokes it. main() eventually calls run_smolagent(...).

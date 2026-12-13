@@ -1,0 +1,7 @@
+Jinja2 is used in two modules:
+
+src/smolagents/agents.py:35 imports Template and StrictUndefined, then renders templates with Template(...).render(**variables).
+
+src/smolagents/utils.py:34 uses jinja2.Environment, jinja2.BaseLoader, and jinja2.StrictUndefined; it creates templates with env.from_string(...).
+
+The generated template is later rendered via .render(...) in agents.py.

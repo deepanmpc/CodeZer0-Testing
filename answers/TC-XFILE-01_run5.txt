@@ -1,0 +1,11 @@
+Which modules import FinalAnswerStep from the memory module, excluding the package __init__.py?
+I’ll search the repository’s working tree for imports of FinalAnswerStep, then exclude any package __init__.py matches.
+
+
+Ran 4 commands
+Excluding src/smolagents/__init__.py, these modules import FinalAnswerStep from memory:
+
+src/smolagents/agents.py
+src/smolagents/gradio_ui.py
+tests/test_agents.py
+tests/test_gradio_ui.py

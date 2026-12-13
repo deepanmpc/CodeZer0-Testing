@@ -1,0 +1,9 @@
+I’ll inspect the repository definitions for both classes and their inheritance chain.
+
+
+Ran
+/bin/zsh -lc 'rg -n "class (CodeAgent|ToolCalli…
+
+Ran
+/bin/zsh -lc "sed -n '240,315p' src/smolagents/…
+Both CodeAgent and ToolCallingAgent inherit from MultiStepAgent. It is abstract because MultiStepAgent subclasses ABC.

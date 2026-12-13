@@ -1,0 +1,4 @@
+shoplite/models/user.py defines two classes:
+
+- `User`
+- `AdminUser`, which inherits from `User`

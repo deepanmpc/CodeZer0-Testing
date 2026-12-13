@@ -1,0 +1,16 @@
+I’ll inspect the working tree and search production code for direct default_tools imports, excluding package __init__.py files.
+
+
+Ran
+/bin/zsh -lc "git status --short && printf '\\n…
+
+Ran
+/bin/zsh -lc "rg -n --glob '*.py' 'default_tool…
+The production modules are:
+
+src/smolagents/agents.py
+src/smolagents/cli.py
+src/smolagents/remote_executors.py
+src/smolagents/__init__.py was excluded as requested.
+
+15s

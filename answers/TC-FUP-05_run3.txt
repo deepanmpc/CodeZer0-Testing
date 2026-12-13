@@ -1,0 +1,6 @@
+The two functions are:
+
+- shoplite.services.pricing.calculate_total — tax-inclusive line-item total; does not include shipping.
+- shoplite.services.orders.calculate_total — order total with configured tax and optional shipping.
+
+shoplite.services.orders.calculate_total includes shipping by default (include_shipping=True).

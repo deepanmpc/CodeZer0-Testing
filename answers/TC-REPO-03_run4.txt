@@ -1,0 +1,10 @@
+The ShopLite backend is organized into these top-level layers:
+
+- `config` — application settings and constants
+- `models` — domain entities such as users and orders
+- `services` — business logic, pricing, orders, and notifications
+- `api` — request routing and endpoint handling
+- `utils` — validation and logging helpers
+- `legacy` — older discount functionality
+
+`db.py` provides the in-memory persistence layer, while `main.py` is the demo entry point.

@@ -1,0 +1,16 @@
+TC-ID,GT-ID or RT-ID,repo
+TC-REPO-01,RT-04,smolagents
+TC-REPO-02,RT-03,smolagents
+TC-REPO-05,RT-01,smolagents
+TC-FILE-01,RT-08,smolagents
+TC-FILE-02,RT-09,smolagents
+TC-FILE-05,RT-06,smolagents
+TC-XFILE-01,RT-12,smolagents
+TC-XFILE-02,RT-13,smolagents
+TC-XFILE-03,RT-14,smolagents
+TC-DEP-01,RT-16,smolagents
+TC-DEP-02,RT-17,smolagents
+TC-FUP-01,RT-18,smolagents
+TC-FUP-02,RT-19,smolagents
+TC-FUP-03,RT-20,smolagents
+TC-FUP-04,RT-08,smolagents

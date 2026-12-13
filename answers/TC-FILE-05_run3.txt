@@ -1,0 +1,17 @@
+I’ll inspect the repository’s current working tree and source files to answer this precisely.
+
+
+Checked its playbooks
+
+Ran 3 commands
+Model and ApiModel are both defined in src/smolagents/models.py:
+
+Model — line 469
+ApiModel(Model) — line 1218
+Classes that directly subclass ApiModel:
+
+LiteLLMModel — line 1293
+InferenceClientModel — line 1553
+OpenAIModel — line 1752
+AmazonBedrockModel — line 2071
+27s · 31k tokens · 4 tools

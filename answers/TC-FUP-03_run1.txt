@@ -1,0 +1,7 @@
+For the CLI's default model type, which environment variable does load_model read as the token fallback?
+For the default InferenceClientModel, load_model falls back to the HF_API_KEY environment variable:
+
+pythontoken=api_key or os.getenv("HF_API_KEY")
+See src/smolagents/cli.py.
+
+4s

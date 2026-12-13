@@ -1,0 +1,19 @@
+I’ll inspect the repository’s current files and search for the class definitions and inheritance.
+
+
+Ran
+/bin/zsh -lc "pwd && rg -n --hidden --glob '"'!…
+
+Ran
+/bin/zsh -lc "git status --short && sed -n '455…
+Model and ApiModel are both defined in src/smolagents/models.py:
+
+Model — line 469
+ApiModel(Model) — line 1218
+Classes that directly subclass ApiModel:
+
+LiteLLMModel
+InferenceClientModel
+OpenAIModel
+AmazonBedrockModel
+15s · 20k tokens · 2 tools

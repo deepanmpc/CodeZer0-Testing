@@ -1,0 +1,10 @@
+TC-ID,GT-ID or RT-ID,repo
+TC-REPO-03,GT-RO-02,oracle
+TC-REPO-04,GT-RO-05,oracle
+TC-FILE-03,GT-FL-02,oracle
+TC-FILE-04,GT-FN-01,oracle
+TC-XFILE-04,GT-XF-01,oracle
+TC-XFILE-05,GT-XF-08,oracle
+TC-DEP-03,GT-DP-01,oracle
+TC-DEP-04,GT-DP-02,oracle
+TC-FUP-05,GT-TR-01,oracle

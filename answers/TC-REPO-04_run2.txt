@@ -1,0 +1,9 @@
+ShopLite uses an InMemoryDatabase defined in shoplite/db.py (/Users/deepandee/Desktop/FRIGGA_Tester/oracle-repo/shoplite/db.py).
+
+- Users and orders are stored in Python dictionaries held in process memory.
+- Email addresses have a separate lookup index.
+- seed() loads three demo users, parsing timestamps with python-dateutil.
+- main.py creates this store, seeds it, and adds a demo order.
+- reset() clears all users and orders.
+
+No external database is required. The application has no database driver, network persistence, or external service dependency. All data disappears when the Python process exits.

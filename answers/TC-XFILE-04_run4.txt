@@ -1,0 +1,7 @@
+The production modules that call validate_email are:
+
+- shoplite/api/routes.py
+- shoplite/models/user.py
+- shoplite/services/orders.py
+
+There are three production call sites; tests were excluded.

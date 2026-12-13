@@ -1,0 +1,3597 @@
+{
+  "metadata": {
+    "generated_by": "tools/draft_real_truth.py",
+    "repo_root": "/Users/deepandee/Desktop/FRIGGA_Tester/test-repo",
+    "package": "src/smolagents",
+    "python_files": 19,
+    "total_lines": 13033,
+    "version": "1.27.0.dev0",
+    "verified_by": "draft",
+    "warning": "Candidates only. Nothing here is verified. The author must review, edit and delete candidates before any fact is used."
+  },
+  "candidates": {
+    "classes": [
+      {
+        "name": "TypeHintParsingException",
+        "module": "smolagents._function_type_hints_utils",
+        "path": "src/smolagents/_function_type_hints_utils.py",
+        "line": 89,
+        "bases": [
+          "Exception"
+        ],
+        "methods": [],
+        "docstring": "Exception raised for errors in parsing type hints to generate JSON schemas",
+        "verified_by": "draft"
+      },
+      {
+        "name": "DocstringParsingException",
+        "module": "smolagents._function_type_hints_utils",
+        "path": "src/smolagents/_function_type_hints_utils.py",
+        "line": 93,
+        "bases": [
+          "Exception"
+        ],
+        "methods": [],
+        "docstring": "Exception raised for errors in parsing docstrings to generate JSON schemas",
+        "verified_by": "draft"
+      },
+      {
+        "name": "AgentType",
+        "module": "smolagents.agent_types",
+        "path": "src/smolagents/agent_types.py",
+        "line": 32,
+        "bases": [],
+        "methods": [
+          "__init__",
+          "__str__",
+          "to_raw",
+          "to_string"
+        ],
+        "docstring": "Abstract class to be reimplemented to define types that can be returned by agents.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "AgentText",
+        "module": "smolagents.agent_types",
+        "path": "src/smolagents/agent_types.py",
+        "line": 62,
+        "bases": [
+          "AgentType",
+          "str"
+        ],
+        "methods": [
+          "to_raw",
+          "to_string"
+        ],
+        "docstring": "Text type returned by the agent. Behaves as a string.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "AgentImage",
+        "module": "smolagents.agent_types",
+        "path": "src/smolagents/agent_types.py",
+        "line": 74,
+        "bases": [
+          "AgentType",
+          "PIL.Image.Image"
+        ],
+        "methods": [
+          "__init__",
+          "_ipython_display_",
+          "to_raw",
+          "to_string",
+          "save"
+        ],
+        "docstring": "Image type returned by the agent. Behaves as a PIL.Image.Image.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "AgentAudio",
+        "module": "smolagents.agent_types",
+        "path": "src/smolagents/agent_types.py",
+        "line": 176,
+        "bases": [
+          "AgentType",
+          "str"
+        ],
+        "methods": [
+          "__init__",
+          "_ipython_display_",
+          "to_raw",
+          "to_string"
+        ],
+        "docstring": "Audio type returned by the agent.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ActionOutput",
+        "module": "smolagents.agents",
+        "path": "src/smolagents/agents.py",
+        "line": 111,
+        "bases": [],
+        "methods": [],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ToolOutput",
+        "module": "smolagents.agents",
+        "path": "src/smolagents/agents.py",
+        "line": 117,
+        "bases": [],
+        "methods": [],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "PlanningPromptTemplate",
+        "module": "smolagents.agents",
+        "path": "src/smolagents/agents.py",
+        "line": 125,
+        "bases": [
+          "TypedDict"
+        ],
+        "methods": [],
+        "docstring": "Prompt templates for the planning step.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ManagedAgentPromptTemplate",
+        "module": "smolagents.agents",
+        "path": "src/smolagents/agents.py",
+        "line": 140,
+        "bases": [
+          "TypedDict"
+        ],
+        "methods": [],
+        "docstring": "Prompt templates for the managed agent.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "FinalAnswerPromptTemplate",
+        "module": "smolagents.agents",
+        "path": "src/smolagents/agents.py",
+        "line": 153,
+        "bases": [
+          "TypedDict"
+        ],
+        "methods": [],
+        "docstring": "Prompt templates for the final answer.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "PromptTemplates",
+        "module": "smolagents.agents",
+        "path": "src/smolagents/agents.py",
+        "line": 166,
+        "bases": [
+          "TypedDict"
+        ],
+        "methods": [],
+        "docstring": "Prompt templates for the agent.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "RunResult",
+        "module": "smolagents.agents",
+        "path": "src/smolagents/agents.py",
+        "line": 196,
+        "bases": [],
+        "methods": [
+          "__init__",
+          "messages",
+          "dict"
+        ],
+        "docstring": "Holds extended information about an agent run.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "MultiStepAgent",
+        "module": "smolagents.agents",
+        "path": "src/smolagents/agents.py",
+        "line": 268,
+        "bases": [
+          "ABC"
+        ],
+        "methods": [
+          "__init__",
+          "system_prompt",
+          "system_prompt",
+          "_validate_name",
+          "_setup_managed_agents",
+          "_setup_tools",
+          "_validate_tools_and_managed_agents",
+          "_setup_step_callbacks",
+          "run",
+          "_run_stream",
+          "_validate_final_answer",
+          "_finalize_step",
+          "_handle_max_steps_reached",
+          "_generate_planning_step",
+          "initialize_system_prompt",
+          "interrupt",
+          "write_memory_to_messages",
+          "_step_stream",
+          "step",
+          "extract_action",
+          "provide_final_answer",
+          "visualize",
+          "replay",
+          "__call__",
+          "save",
+          "to_dict",
+          "from_dict",
+          "from_hub",
+          "from_folder",
+          "push_to_hub"
+        ],
+        "docstring": "Agent class that solves the given task step by step, using the ReAct framework:",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ToolCallingAgent",
+        "module": "smolagents.agents",
+        "path": "src/smolagents/agents.py",
+        "line": 1217,
+        "bases": [
+          "MultiStepAgent"
+        ],
+        "methods": [
+          "__init__",
+          "tools_and_managed_agents",
+          "initialize_system_prompt",
+          "_step_stream",
+          "process_tool_calls",
+          "_substitute_state_variables",
+          "execute_tool_call"
+        ],
+        "docstring": "This agent uses JSON-like tool calls, using method `model.get_tool_call` to leverage the LLM engine's tool calling capabilities.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "CodeAgent",
+        "module": "smolagents.agents",
+        "path": "src/smolagents/agents.py",
+        "line": 1507,
+        "bases": [
+          "MultiStepAgent"
+        ],
+        "methods": [
+          "__init__",
+          "__enter__",
+          "__exit__",
+          "cleanup",
+          "create_python_executor",
+          "initialize_system_prompt",
+          "_step_stream",
+          "to_dict",
+          "from_dict"
+        ],
+        "docstring": "In this agent, the tool calls will be formulated by the LLM in code format, then parsed and executed.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "PreTool",
+        "module": "smolagents.default_tools",
+        "path": "src/smolagents/default_tools.py",
+        "line": 30,
+        "bases": [],
+        "methods": [],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "PythonInterpreterTool",
+        "module": "smolagents.default_tools",
+        "path": "src/smolagents/default_tools.py",
+        "line": 39,
+        "bases": [
+          "Tool"
+        ],
+        "methods": [
+          "__init__",
+          "forward"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "FinalAnswerTool",
+        "module": "smolagents.default_tools",
+        "path": "src/smolagents/default_tools.py",
+        "line": 83,
+        "bases": [
+          "Tool"
+        ],
+        "methods": [
+          "forward"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "UserInputTool",
+        "module": "smolagents.default_tools",
+        "path": "src/smolagents/default_tools.py",
+        "line": 93,
+        "bases": [
+          "Tool"
+        ],
+        "methods": [
+          "forward"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "DuckDuckGoSearchTool",
+        "module": "smolagents.default_tools",
+        "path": "src/smolagents/default_tools.py",
+        "line": 104,
+        "bases": [
+          "Tool"
+        ],
+        "methods": [
+          "__init__",
+          "forward",
+          "_enforce_rate_limit"
+        ],
+        "docstring": "Web search tool that performs searches using the DuckDuckGo search engine.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "GoogleSearchTool",
+        "module": "smolagents.default_tools",
+        "path": "src/smolagents/default_tools.py",
+        "line": 162,
+        "bases": [
+          "Tool"
+        ],
+        "methods": [
+          "__init__",
+          "forward"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ApiWebSearchTool",
+        "module": "smolagents.default_tools",
+        "path": "src/smolagents/default_tools.py",
+        "line": 249,
+        "bases": [
+          "Tool"
+        ],
+        "methods": [
+          "__init__",
+          "_enforce_rate_limit",
+          "forward",
+          "extract_results",
+          "format_markdown"
+        ],
+        "docstring": "Web search tool that performs API-based searches.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "WebSearchTool",
+        "module": "smolagents.default_tools",
+        "path": "src/smolagents/default_tools.py",
+        "line": 342,
+        "bases": [
+          "Tool"
+        ],
+        "methods": [
+          "__init__",
+          "forward",
+          "search",
+          "parse_results",
+          "search_duckduckgo",
+          "_create_duckduckgo_parser",
+          "search_bing",
+          "search_exa"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "VisitWebpageTool",
+        "module": "smolagents.default_tools",
+        "path": "src/smolagents/default_tools.py",
+        "line": 491,
+        "bases": [
+          "Tool"
+        ],
+        "methods": [
+          "__init__",
+          "_truncate_content",
+          "forward"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "WikipediaSearchTool",
+        "module": "smolagents.default_tools",
+        "path": "src/smolagents/default_tools.py",
+        "line": 547,
+        "bases": [
+          "Tool"
+        ],
+        "methods": [
+          "__init__",
+          "forward"
+        ],
+        "docstring": "Search Wikipedia and return the summary or full text of the requested article, along with the page URL.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "SpeechToTextTool",
+        "module": "smolagents.default_tools",
+        "path": "src/smolagents/default_tools.py",
+        "line": 646,
+        "bases": [
+          "PipelineTool"
+        ],
+        "methods": [
+          "__new__",
+          "encode",
+          "forward",
+          "decode"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "GradioUI",
+        "module": "smolagents.gradio_ui",
+        "path": "src/smolagents/gradio_ui.py",
+        "line": 279,
+        "bases": [],
+        "methods": [
+          "__init__",
+          "_save_uploaded_file",
+          "upload_file",
+          "_process_message",
+          "_stream_response",
+          "launch",
+          "create_app"
+        ],
+        "docstring": "Gradio interface for interacting with a [`MultiStepAgent`].",
+        "verified_by": "draft"
+      },
+      {
+        "name": "InterpreterError",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 42,
+        "bases": [
+          "ValueError"
+        ],
+        "methods": [],
+        "docstring": "An error raised when the interpreter cannot evaluate a Python expression, due to syntax error or unsupported",
+        "verified_by": "draft"
+      },
+      {
+        "name": "PrintContainer",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 240,
+        "bases": [],
+        "methods": [
+          "__init__",
+          "append",
+          "__iadd__",
+          "__str__",
+          "__repr__",
+          "__len__"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "BreakException",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 266,
+        "bases": [
+          "Exception"
+        ],
+        "methods": [],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ContinueException",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 270,
+        "bases": [
+          "Exception"
+        ],
+        "methods": [],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ReturnException",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 274,
+        "bases": [
+          "Exception"
+        ],
+        "methods": [
+          "__init__"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ExecutionTimeoutError",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 279,
+        "bases": [
+          "Exception"
+        ],
+        "methods": [],
+        "docstring": "Exception raised when code execution exceeds the maximum allowed time.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "FinalAnswerException",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1600,
+        "bases": [
+          "BaseException"
+        ],
+        "methods": [
+          "__init__"
+        ],
+        "docstring": "Exception raised when final_answer is called.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "CodeOutput",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1699,
+        "bases": [],
+        "methods": [],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "PythonExecutor",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1705,
+        "bases": [
+          "ABC"
+        ],
+        "methods": [
+          "send_tools",
+          "send_variables",
+          "__call__"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "LocalPythonExecutor",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1716,
+        "bases": [
+          "PythonExecutor"
+        ],
+        "methods": [
+          "__init__",
+          "_check_authorized_imports_are_installed",
+          "__call__",
+          "send_variables",
+          "send_tools"
+        ],
+        "docstring": "Executor of Python code in a local environment.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "MCPClient",
+        "module": "smolagents.mcp_client",
+        "path": "src/smolagents/mcp_client.py",
+        "line": 33,
+        "bases": [],
+        "methods": [
+          "__init__",
+          "connect",
+          "disconnect",
+          "get_tools",
+          "__enter__",
+          "__exit__"
+        ],
+        "docstring": "Manages the connection to an MCP server and make its tools available to SmolAgents.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ToolCall",
+        "module": "smolagents.memory",
+        "path": "src/smolagents/memory.py",
+        "line": 25,
+        "bases": [],
+        "methods": [
+          "dict"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "MemoryStep",
+        "module": "smolagents.memory",
+        "path": "src/smolagents/memory.py",
+        "line": 42,
+        "bases": [],
+        "methods": [
+          "dict",
+          "to_messages"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ActionStep",
+        "module": "smolagents.memory",
+        "path": "src/smolagents/memory.py",
+        "line": 51,
+        "bases": [
+          "MemoryStep"
+        ],
+        "methods": [
+          "dict",
+          "to_messages"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "PlanningStep",
+        "module": "smolagents.memory",
+        "path": "src/smolagents/memory.py",
+        "line": 154,
+        "bases": [
+          "MemoryStep"
+        ],
+        "methods": [
+          "dict",
+          "to_messages"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "TaskStep",
+        "module": "smolagents.memory",
+        "path": "src/smolagents/memory.py",
+        "line": 187,
+        "bases": [
+          "MemoryStep"
+        ],
+        "methods": [
+          "to_messages"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "SystemPromptStep",
+        "module": "smolagents.memory",
+        "path": "src/smolagents/memory.py",
+        "line": 200,
+        "bases": [
+          "MemoryStep"
+        ],
+        "methods": [
+          "to_messages"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "FinalAnswerStep",
+        "module": "smolagents.memory",
+        "path": "src/smolagents/memory.py",
+        "line": 210,
+        "bases": [
+          "MemoryStep"
+        ],
+        "methods": [],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "AgentMemory",
+        "module": "smolagents.memory",
+        "path": "src/smolagents/memory.py",
+        "line": 214,
+        "bases": [],
+        "methods": [
+          "__init__",
+          "reset",
+          "get_succinct_steps",
+          "get_full_steps",
+          "replay",
+          "return_full_code"
+        ],
+        "docstring": "Memory for the agent, containing the system prompt and all steps taken by the agent.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "CallbackRegistry",
+        "module": "smolagents.memory",
+        "path": "src/smolagents/memory.py",
+        "line": 280,
+        "bases": [],
+        "methods": [
+          "__init__",
+          "register",
+          "callback"
+        ],
+        "docstring": "Registry for callbacks that are called at each step of the agent's execution.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ChatMessageToolCallFunction",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 96,
+        "bases": [],
+        "methods": [],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ChatMessageToolCall",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 103,
+        "bases": [],
+        "methods": [
+          "__str__"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "MessageRole",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 112,
+        "bases": [
+          "str",
+          "Enum"
+        ],
+        "methods": [
+          "roles"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ChatMessage",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 125,
+        "bases": [],
+        "methods": [
+          "__post_init__",
+          "model_dump_json",
+          "from_dict",
+          "dict",
+          "render_as_markdown"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ChatMessageToolCallStreamDelta",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 205,
+        "bases": [],
+        "methods": [],
+        "docstring": "Represents a streaming delta for tool calls during generation.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ChatMessageStreamDelta",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 215,
+        "bases": [],
+        "methods": [],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "_ParameterRemove",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 458,
+        "bases": [],
+        "methods": [
+          "__repr__"
+        ],
+        "docstring": "Sentinel value to indicate a parameter should be removed.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "Model",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 469,
+        "bases": [],
+        "methods": [
+          "__init__",
+          "supports_stop_parameter",
+          "_prepare_completion_kwargs",
+          "generate",
+          "__call__",
+          "parse_tool_calls",
+          "to_dict",
+          "from_dict"
+        ],
+        "docstring": "Base class for all language model implementations.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "VLLMModel",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 657,
+        "bases": [
+          "Model"
+        ],
+        "methods": [
+          "__init__",
+          "cleanup",
+          "generate"
+        ],
+        "docstring": "Model to use [vLLM](https://docs.vllm.ai/) for fast LLM inference and serving.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "MLXModel",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 775,
+        "bases": [
+          "Model"
+        ],
+        "methods": [
+          "__init__",
+          "generate"
+        ],
+        "docstring": "A class to interact with models loaded using MLX on Apple silicon.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "TransformersModel",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 884,
+        "bases": [
+          "Model"
+        ],
+        "methods": [
+          "__init__",
+          "make_stopping_criteria",
+          "_prepare_completion_args",
+          "generate",
+          "generate_stream"
+        ],
+        "docstring": "A class that uses Hugging Face's Transformers library for language model interaction.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ApiModel",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 1218,
+        "bases": [
+          "Model"
+        ],
+        "methods": [
+          "__init__",
+          "_stream_usage_delta",
+          "create_client",
+          "_apply_rate_limit"
+        ],
+        "docstring": "Base class for API-based language models.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "LiteLLMModel",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 1293,
+        "bases": [
+          "ApiModel"
+        ],
+        "methods": [
+          "__init__",
+          "create_client",
+          "_get_credentials_kwargs",
+          "generate",
+          "generate_stream"
+        ],
+        "docstring": "Model to use [LiteLLM Python SDK](https://docs.litellm.ai/docs/#litellm-python-sdk) to access hundreds of LLMs.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "LiteLLMRouterModel",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 1460,
+        "bases": [
+          "LiteLLMModel"
+        ],
+        "methods": [
+          "__init__",
+          "create_client"
+        ],
+        "docstring": "Router\u2011based client for interacting with the [LiteLLM Python SDK Router](https://docs.litellm.ai/docs/routing).",
+        "verified_by": "draft"
+      },
+      {
+        "name": "InferenceClientModel",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 1553,
+        "bases": [
+          "ApiModel"
+        ],
+        "methods": [
+          "__init__",
+          "create_client",
+          "generate",
+          "generate_stream"
+        ],
+        "docstring": "A class to interact with Hugging Face's Inference Providers for language model interaction.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "OpenAIModel",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 1752,
+        "bases": [
+          "ApiModel"
+        ],
+        "methods": [
+          "__init__",
+          "create_client",
+          "generate_stream",
+          "generate"
+        ],
+        "docstring": "This model connects to an OpenAI-compatible API server.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "LlamaCppModel",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 1913,
+        "bases": [
+          "OpenAIModel"
+        ],
+        "methods": [
+          "__init__"
+        ],
+        "docstring": "This model connects to an already-running [Llama App](https://llama.app/docs/serve) server.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "NvidiaModel",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 1961,
+        "bases": [
+          "OpenAIModel"
+        ],
+        "methods": [
+          "__init__"
+        ],
+        "docstring": "This model connects to [NVIDIA NIM](https://build.nvidia.com/) through its OpenAI-compatible API.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "AzureOpenAIModel",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 2010,
+        "bases": [
+          "OpenAIModel"
+        ],
+        "methods": [
+          "__init__",
+          "create_client"
+        ],
+        "docstring": "This model connects to an Azure OpenAI deployment.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "AmazonBedrockModel",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 2071,
+        "bases": [
+          "ApiModel"
+        ],
+        "methods": [
+          "__init__",
+          "_prepare_completion_kwargs",
+          "create_client",
+          "generate"
+        ],
+        "docstring": "A model class for interacting with Amazon Bedrock Server models through the Bedrock API.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "TokenUsage",
+        "module": "smolagents.monitoring",
+        "path": "src/smolagents/monitoring.py",
+        "line": 37,
+        "bases": [],
+        "methods": [
+          "__post_init__",
+          "dict"
+        ],
+        "docstring": "Contains the token usage information for a given step or run.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "Timing",
+        "module": "smolagents.monitoring",
+        "path": "src/smolagents/monitoring.py",
+        "line": 58,
+        "bases": [],
+        "methods": [
+          "duration",
+          "dict",
+          "__repr__"
+        ],
+        "docstring": "Contains the timing information for a given step or run.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "Monitor",
+        "module": "smolagents.monitoring",
+        "path": "src/smolagents/monitoring.py",
+        "line": 81,
+        "bases": [],
+        "methods": [
+          "__init__",
+          "get_total_token_counts",
+          "reset",
+          "update_metrics"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "LogLevel",
+        "module": "smolagents.monitoring",
+        "path": "src/smolagents/monitoring.py",
+        "line": 120,
+        "bases": [
+          "IntEnum"
+        ],
+        "methods": [],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "AgentLogger",
+        "module": "smolagents.monitoring",
+        "path": "src/smolagents/monitoring.py",
+        "line": 130,
+        "bases": [],
+        "methods": [
+          "__init__",
+          "log",
+          "log_error",
+          "log_markdown",
+          "log_code",
+          "log_rule",
+          "log_task",
+          "log_messages",
+          "visualize_agent_tree"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "RemotePythonExecutor",
+        "module": "smolagents.remote_executors",
+        "path": "src/smolagents/remote_executors.py",
+        "line": 53,
+        "bases": [
+          "PythonExecutor"
+        ],
+        "methods": [
+          "__init__",
+          "run_code_raise_errors",
+          "send_tools",
+          "send_variables",
+          "__call__",
+          "install_packages",
+          "_patch_final_answer_with_exception",
+          "_deserialize_final_answer"
+        ],
+        "docstring": "Executor of Python code in a remote environment.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "E2BExecutor",
+        "module": "smolagents.remote_executors",
+        "path": "src/smolagents/remote_executors.py",
+        "line": 335,
+        "bases": [
+          "RemotePythonExecutor"
+        ],
+        "methods": [
+          "__init__",
+          "run_code_raise_errors",
+          "cleanup"
+        ],
+        "docstring": "Remote Python code executor in an E2B sandbox.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "DockerExecutor",
+        "module": "smolagents.remote_executors",
+        "path": "src/smolagents/remote_executors.py",
+        "line": 551,
+        "bases": [
+          "RemotePythonExecutor"
+        ],
+        "methods": [
+          "__init__",
+          "run_code_raise_errors",
+          "cleanup",
+          "delete",
+          "_wait_for_server"
+        ],
+        "docstring": "Remote Python code executor using Jupyter Kernel Gateway in a Docker container.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ModalExecutor",
+        "module": "smolagents.remote_executors",
+        "path": "src/smolagents/remote_executors.py",
+        "line": 726,
+        "bases": [
+          "RemotePythonExecutor"
+        ],
+        "methods": [
+          "__init__",
+          "run_code_raise_errors",
+          "cleanup",
+          "delete",
+          "_wait_for_server",
+          "_strip_ansi_colors"
+        ],
+        "docstring": "Remote Python code executor in a Modal sandbox.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "BlaxelExecutor",
+        "module": "smolagents.remote_executors",
+        "path": "src/smolagents/remote_executors.py",
+        "line": 859,
+        "bases": [
+          "RemotePythonExecutor"
+        ],
+        "methods": [
+          "__init__",
+          "_create_sandbox",
+          "run_code_raise_errors",
+          "install_packages",
+          "_delete_sandbox",
+          "cleanup",
+          "delete",
+          "__del__"
+        ],
+        "docstring": "Remote Python code executor in a Blaxel sandbox.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "SerializationError",
+        "module": "smolagents.serialization",
+        "path": "src/smolagents/serialization.py",
+        "line": 39,
+        "bases": [
+          "Exception"
+        ],
+        "methods": [],
+        "docstring": "Raised when a type cannot be safely serialized.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "SafeSerializer",
+        "module": "smolagents.serialization",
+        "path": "src/smolagents/serialization.py",
+        "line": 45,
+        "bases": [],
+        "methods": [
+          "_get_optional_type",
+          "to_json_safe",
+          "from_json_safe",
+          "dumps",
+          "loads",
+          "_extract_method_body",
+          "get_safe_serializer_code",
+          "get_deserializer_code"
+        ],
+        "docstring": "JSON-based serializer with type markers for safe serialization.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "MethodChecker",
+        "module": "smolagents.tool_validation",
+        "path": "src/smolagents/tool_validation.py",
+        "line": 11,
+        "bases": [
+          "ast.NodeVisitor"
+        ],
+        "methods": [
+          "__init__",
+          "visit_arguments",
+          "visit_Import",
+          "visit_ImportFrom",
+          "visit_Assign",
+          "visit_With",
+          "visit_ExceptHandler",
+          "visit_AnnAssign",
+          "visit_For",
+          "_handle_comprehension_generators",
+          "visit_ListComp",
+          "visit_DictComp",
+          "visit_SetComp",
+          "visit_Attribute",
+          "visit_ClassDef",
+          "visit_Name",
+          "visit_Call"
+        ],
+        "docstring": "Checks that a method",
+        "verified_by": "draft"
+      },
+      {
+        "name": "BaseTool",
+        "module": "smolagents.tools",
+        "path": "src/smolagents/tools.py",
+        "line": 98,
+        "bases": [
+          "ABC"
+        ],
+        "methods": [
+          "__call__"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "Tool",
+        "module": "smolagents.tools",
+        "path": "src/smolagents/tools.py",
+        "line": 106,
+        "bases": [
+          "BaseTool"
+        ],
+        "methods": [
+          "__init__",
+          "__init_subclass__",
+          "validate_arguments",
+          "forward",
+          "__call__",
+          "setup",
+          "to_code_prompt",
+          "to_tool_calling_prompt",
+          "to_dict",
+          "from_dict",
+          "save",
+          "_write_file",
+          "push_to_hub",
+          "_initialize_hub_repo",
+          "_prepare_hub_files",
+          "_get_tool_code",
+          "_get_gradio_app_code",
+          "_get_requirements",
+          "from_hub",
+          "from_code",
+          "from_space",
+          "from_gradio",
+          "from_langchain"
+        ],
+        "docstring": "A base class for the functions used by the agent. Subclass this and implement the `forward` method as well as the",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ToolCollection",
+        "module": "smolagents.tools",
+        "path": "src/smolagents/tools.py",
+        "line": 895,
+        "bases": [],
+        "methods": [
+          "__init__",
+          "from_hub",
+          "from_mcp"
+        ],
+        "docstring": "Tool collections enable loading a collection of tools in the agent's toolbox.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "PipelineTool",
+        "module": "smolagents.tools",
+        "path": "src/smolagents/tools.py",
+        "line": 1171,
+        "bases": [
+          "Tool"
+        ],
+        "methods": [
+          "__init__",
+          "setup",
+          "encode",
+          "forward",
+          "decode",
+          "__call__"
+        ],
+        "docstring": "A [`Tool`] tailored towards Transformer models. On top of the class attributes of the base class [`Tool`], you will",
+        "verified_by": "draft"
+      },
+      {
+        "name": "AgentError",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 92,
+        "bases": [
+          "Exception"
+        ],
+        "methods": [
+          "__init__",
+          "dict"
+        ],
+        "docstring": "Base class for other agent-related exceptions",
+        "verified_by": "draft"
+      },
+      {
+        "name": "AgentParsingError",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 104,
+        "bases": [
+          "AgentError"
+        ],
+        "methods": [],
+        "docstring": "Exception raised for errors in parsing in the agent",
+        "verified_by": "draft"
+      },
+      {
+        "name": "AgentExecutionError",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 110,
+        "bases": [
+          "AgentError"
+        ],
+        "methods": [],
+        "docstring": "Exception raised for errors in execution in the agent",
+        "verified_by": "draft"
+      },
+      {
+        "name": "AgentMaxStepsError",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 116,
+        "bases": [
+          "AgentError"
+        ],
+        "methods": [],
+        "docstring": "Exception raised for errors in execution in the agent",
+        "verified_by": "draft"
+      },
+      {
+        "name": "AgentToolCallError",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 122,
+        "bases": [
+          "AgentExecutionError"
+        ],
+        "methods": [],
+        "docstring": "Exception raised for errors when incorrect arguments are passed to the tool",
+        "verified_by": "draft"
+      },
+      {
+        "name": "AgentToolExecutionError",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 128,
+        "bases": [
+          "AgentExecutionError"
+        ],
+        "methods": [],
+        "docstring": "Exception raised for errors when executing a tool",
+        "verified_by": "draft"
+      },
+      {
+        "name": "AgentGenerationError",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 134,
+        "bases": [
+          "AgentError"
+        ],
+        "methods": [],
+        "docstring": "Exception raised for errors in generation in the agent",
+        "verified_by": "draft"
+      },
+      {
+        "name": "ImportFinder",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 268,
+        "bases": [
+          "ast.NodeVisitor"
+        ],
+        "methods": [
+          "__init__",
+          "visit_Import",
+          "visit_ImportFrom"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "RateLimiter",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 497,
+        "bases": [],
+        "methods": [
+          "__init__",
+          "throttle"
+        ],
+        "docstring": "Simple rate limiter that enforces a minimum delay between consecutive requests.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "Retrying",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 528,
+        "bases": [],
+        "methods": [
+          "__init__",
+          "__call__"
+        ],
+        "docstring": "Simple retrying controller. Inspired from library [tenacity](https://github.com/jd/tenacity/).",
+        "verified_by": "draft"
+      }
+    ],
+    "public_functions": [
+      {
+        "name": "get_package_name",
+        "module": "smolagents._function_type_hints_utils",
+        "path": "src/smolagents/_function_type_hints_utils.py",
+        "line": 46,
+        "args": [
+          "import_name"
+        ],
+        "docstring": "Return the package name for a given import name.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "get_imports",
+        "module": "smolagents._function_type_hints_utils",
+        "path": "src/smolagents/_function_type_hints_utils.py",
+        "line": 59,
+        "args": [
+          "code"
+        ],
+        "docstring": "Extracts all the libraries (not relative imports) that are imported in a code.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "get_json_schema",
+        "module": "smolagents._function_type_hints_utils",
+        "path": "src/smolagents/_function_type_hints_utils.py",
+        "line": 97,
+        "args": [
+          "func"
+        ],
+        "docstring": "This function generates a JSON schema for a given function, based on its docstring and type hints. This is",
+        "verified_by": "draft"
+      },
+      {
+        "name": "handle_agent_input_types",
+        "module": "smolagents.agent_types",
+        "path": "src/smolagents/agent_types.py",
+        "line": 257,
+        "args": [],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "handle_agent_output_types",
+        "module": "smolagents.agent_types",
+        "path": "src/smolagents/agent_types.py",
+        "line": 263,
+        "args": [
+          "output",
+          "output_type"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "populate_template",
+        "module": "smolagents.agents",
+        "path": "src/smolagents/agents.py",
+        "line": 102,
+        "args": [
+          "template",
+          "variables"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "parse_arguments",
+        "module": "smolagents.cli",
+        "path": "src/smolagents/cli.py",
+        "line": 45,
+        "args": [],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "interactive_mode",
+        "module": "smolagents.cli",
+        "path": "src/smolagents/cli.py",
+        "line": 110,
+        "args": [],
+        "docstring": "Run the CLI in interactive mode",
+        "verified_by": "draft"
+      },
+      {
+        "name": "load_model",
+        "module": "smolagents.cli",
+        "path": "src/smolagents/cli.py",
+        "line": 188,
+        "args": [
+          "model_type",
+          "model_id",
+          "api_base",
+          "api_key",
+          "provider"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "run_smolagent",
+        "module": "smolagents.cli",
+        "path": "src/smolagents/cli.py",
+        "line": 219,
+        "args": [
+          "prompt",
+          "tools",
+          "model_type",
+          "model_id",
+          "api_base",
+          "api_key",
+          "imports",
+          "provider",
+          "action_type"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "main",
+        "module": "smolagents.cli",
+        "path": "src/smolagents/cli.py",
+        "line": 262,
+        "args": [],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "get_step_footnote_content",
+        "module": "smolagents.gradio_ui",
+        "path": "src/smolagents/gradio_ui.py",
+        "line": 29,
+        "args": [
+          "step_log",
+          "step_name"
+        ],
+        "docstring": "Get a footnote string for a step log with duration and token information",
+        "verified_by": "draft"
+      },
+      {
+        "name": "pull_messages_from_step",
+        "module": "smolagents.gradio_ui",
+        "path": "src/smolagents/gradio_ui.py",
+        "line": 226,
+        "args": [
+          "step_log",
+          "skip_model_outputs"
+        ],
+        "docstring": "Extract Gradio ChatMessage objects from agent steps with proper nesting.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "stream_to_gradio",
+        "module": "smolagents.gradio_ui",
+        "path": "src/smolagents/gradio_ui.py",
+        "line": 248,
+        "args": [
+          "agent",
+          "task",
+          "task_images",
+          "reset_agent_memory",
+          "additional_args"
+        ],
+        "docstring": "Runs an agent with the given task and streams the messages from the agent as gradio ChatMessages.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "custom_print",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 64,
+        "args": [],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "nodunder_getattr",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 68,
+        "args": [
+          "obj",
+          "name",
+          "default"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "check_safer_result",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 156,
+        "args": [
+          "result",
+          "static_tools",
+          "authorized_imports"
+        ],
+        "docstring": "Checks if a result is safer according to authorized imports and static tools.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "safer_eval",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 185,
+        "args": [
+          "func"
+        ],
+        "docstring": "Decorator to enhance the security of an evaluation function by checking its return value.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "safer_func",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 211,
+        "args": [
+          "func",
+          "static_tools",
+          "authorized_imports"
+        ],
+        "docstring": "Decorator to enhance the security of a function call by checking its return value.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "timeout",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 285,
+        "args": [
+          "timeout_seconds"
+        ],
+        "docstring": "Decorator to limit the execution time of a function using threading.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "get_iterable",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 323,
+        "args": [
+          "obj"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "fix_final_answer_code",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 332,
+        "args": [
+          "code"
+        ],
+        "docstring": "Sometimes an LLM can try to assign a variable to final_answer, which would break the final_answer() tool.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "build_import_tree",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 360,
+        "args": [
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "check_import_authorized",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 372,
+        "args": [
+          "import_to_check",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_attribute",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 383,
+        "args": [
+          "expression",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_unaryop",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 396,
+        "args": [
+          "expression",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_lambda",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 416,
+        "args": [
+          "lambda_expression",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_while",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 440,
+        "args": [
+          "while_loop",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "create_function",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 462,
+        "args": [
+          "func_def",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_function_def",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 529,
+        "args": [
+          "func_def",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_class_def",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 540,
+        "args": [
+          "class_def",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_annassign",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 621,
+        "args": [
+          "annassign",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_augassign",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 638,
+        "args": [
+          "expression",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_boolop",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 710,
+        "args": [
+          "node",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_binop",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 730,
+        "args": [
+          "binop",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_assign",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 770,
+        "args": [
+          "assign",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "set_value",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 794,
+        "args": [
+          "target",
+          "value",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_call",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 853,
+        "args": [
+          "call",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_subscript",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 949,
+        "args": [
+          "subscript",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_name",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 969,
+        "args": [
+          "name",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_condition",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 990,
+        "args": [
+          "condition",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_if",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1032,
+        "args": [
+          "if_statement",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_for",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1054,
+        "args": [
+          "for_loop",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_listcomp",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1127,
+        "args": [
+          "listcomp",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_setcomp",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1146,
+        "args": [
+          "setcomp",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_dictcomp",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1165,
+        "args": [
+          "dictcomp",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_try",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1187,
+        "args": [
+          "try_node",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_raise",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1222,
+        "args": [
+          "raise_node",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_assert",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1246,
+        "args": [
+          "assert_node",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_with",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1264,
+        "args": [
+          "with_node",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "get_safe_module",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1299,
+        "args": [
+          "raw_module",
+          "authorized_imports",
+          "visited"
+        ],
+        "docstring": "Creates a safe copy of a module or returns the original if it's a function",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_import",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1337,
+        "args": [
+          "expression",
+          "state",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_generatorexp",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1373,
+        "args": [
+          "genexp",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_delete",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1408,
+        "args": [
+          "delete_node",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "Evaluate a delete statement (del x, del x[y]).",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_ast",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1445,
+        "args": [
+          "expression",
+          "state",
+          "static_tools",
+          "custom_tools",
+          "authorized_imports"
+        ],
+        "docstring": "Evaluate an abstract syntax tree using the content of the variables stored in a state and only evaluating a given",
+        "verified_by": "draft"
+      },
+      {
+        "name": "evaluate_python_code",
+        "module": "smolagents.local_python_executor",
+        "path": "src/smolagents/local_python_executor.py",
+        "line": 1611,
+        "args": [
+          "code",
+          "static_tools",
+          "custom_tools",
+          "state",
+          "authorized_imports",
+          "max_print_outputs_length",
+          "timeout_seconds"
+        ],
+        "docstring": "Evaluate a python expression using the content of the variables stored in a state and only evaluating a given set",
+        "verified_by": "draft"
+      },
+      {
+        "name": "get_dict_from_nested_dataclasses",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 71,
+        "args": [
+          "obj",
+          "ignore_key"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "remove_content_after_stop_sequences",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 80,
+        "args": [
+          "content",
+          "stop_sequences"
+        ],
+        "docstring": "Remove content after any stop sequence is encountered.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "parse_json_if_needed",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 194,
+        "args": [
+          "arguments"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "agglomerate_stream_deltas",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 221,
+        "args": [
+          "stream_deltas",
+          "role"
+        ],
+        "docstring": "Agglomerate a list of stream deltas into a single stream delta.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "get_tool_json_schema",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 289,
+        "args": [
+          "tool"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "get_clean_message_list",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 333,
+        "args": [
+          "message_list",
+          "role_conversions",
+          "convert_images_to_image_urls",
+          "flatten_messages_as_text"
+        ],
+        "docstring": "Creates a list of messages to give as input to the LLM. These messages are dictionaries and chat template compatible with transformers LLM chat template.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "get_tool_call_from_text",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 417,
+        "args": [
+          "text",
+          "tool_name_key",
+          "tool_arguments_key"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "supports_stop_parameter",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 435,
+        "args": [
+          "model_id"
+        ],
+        "docstring": "Check if the model supports the `stop` parameter.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "is_rate_limit_error",
+        "module": "smolagents.models",
+        "path": "src/smolagents/models.py",
+        "line": 1282,
+        "args": [
+          "exception"
+        ],
+        "docstring": "Check if the exception is a rate limit error.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "validate_tool_attributes",
+        "module": "smolagents.tool_validation",
+        "path": "src/smolagents/tool_validation.py",
+        "line": 157,
+        "args": [
+          "cls",
+          "check_imports"
+        ],
+        "docstring": "Validates that a Tool class follows the proper patterns:",
+        "verified_by": "draft"
+      },
+      {
+        "name": "validate_after_init",
+        "module": "smolagents.tools",
+        "path": "src/smolagents/tools.py",
+        "line": 70,
+        "args": [
+          "cls"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "launch_gradio_demo",
+        "module": "smolagents.tools",
+        "path": "src/smolagents/tools.py",
+        "line": 794,
+        "args": [
+          "tool"
+        ],
+        "docstring": "Launches a gradio demo for a tool. The corresponding tool class needs to properly implement the class attributes",
+        "verified_by": "draft"
+      },
+      {
+        "name": "load_tool",
+        "module": "smolagents.tools",
+        "path": "src/smolagents/tools.py",
+        "line": 840,
+        "args": [
+          "repo_id",
+          "model_repo_id",
+          "token",
+          "trust_remote_code"
+        ],
+        "docstring": "Main function to quickly load a tool from the Hub.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "add_description",
+        "module": "smolagents.tools",
+        "path": "src/smolagents/tools.py",
+        "line": 882,
+        "args": [
+          "description"
+        ],
+        "docstring": "A decorator that adds a description to a function.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "tool",
+        "module": "smolagents.tools",
+        "path": "src/smolagents/tools.py",
+        "line": 1061,
+        "args": [
+          "tool_function"
+        ],
+        "docstring": "Convert a function into an instance of a dynamically created Tool subclass.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "get_tools_definition_code",
+        "module": "smolagents.tools",
+        "path": "src/smolagents/tools.py",
+        "line": 1335,
+        "args": [
+          "tools"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "validate_tool_arguments",
+        "module": "smolagents.tools",
+        "path": "src/smolagents/tools.py",
+        "line": 1361,
+        "args": [
+          "tool",
+          "arguments"
+        ],
+        "docstring": "Validate tool arguments against tool's input schema.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "sanitize_for_rich",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 64,
+        "args": [
+          "value"
+        ],
+        "docstring": "Convert arbitrary values (including bytes / control characters) into a safe string for Rich.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "make_json_serializable",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 140,
+        "args": [
+          "obj"
+        ],
+        "docstring": "Recursive function to make objects JSON serializable",
+        "verified_by": "draft"
+      },
+      {
+        "name": "parse_json_blob",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 166,
+        "args": [
+          "json_blob"
+        ],
+        "docstring": "Extracts the JSON blob from the input and returns the JSON data and the rest of the input.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "extract_code_from_text",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 189,
+        "args": [
+          "text",
+          "code_block_tags"
+        ],
+        "docstring": "Extract code from the LLM's output.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "parse_code_blobs",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 198,
+        "args": [
+          "text",
+          "code_block_tags"
+        ],
+        "docstring": "Extract code blocs from the LLM's output.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "truncate_content",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 257,
+        "args": [
+          "content",
+          "max_length"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "instance_to_source",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 285,
+        "args": [
+          "instance",
+          "base_cls"
+        ],
+        "docstring": "Convert an instance to its class source code representation.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "get_source",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 376,
+        "args": [
+          "obj"
+        ],
+        "docstring": "Get the source code of a class or callable object (e.g.: function, method).",
+        "verified_by": "draft"
+      },
+      {
+        "name": "encode_image_base64",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 430,
+        "args": [
+          "image"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "make_image_url",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 436,
+        "args": [
+          "base64_image"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "make_init_file",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 440,
+        "args": [
+          "folder"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "is_valid_name",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 447,
+        "args": [
+          "name"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "create_agent_gradio_app_template",
+        "module": "smolagents.utils",
+        "path": "src/smolagents/utils.py",
+        "line": 490,
+        "args": [],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "parse_arguments",
+        "module": "smolagents.vision_web_browser",
+        "path": "src/smolagents/vision_web_browser.py",
+        "line": 27,
+        "args": [],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "save_screenshot",
+        "module": "smolagents.vision_web_browser",
+        "path": "src/smolagents/vision_web_browser.py",
+        "line": 66,
+        "args": [
+          "memory_step",
+          "agent"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "search_item_ctrl_f",
+        "module": "smolagents.vision_web_browser",
+        "path": "src/smolagents/vision_web_browser.py",
+        "line": 106,
+        "args": [
+          "text",
+          "nth_result"
+        ],
+        "docstring": "Searches for text on the current page via Ctrl + F and jumps to the nth occurrence.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "go_back",
+        "module": "smolagents.vision_web_browser",
+        "path": "src/smolagents/vision_web_browser.py",
+        "line": 125,
+        "args": [],
+        "docstring": "Goes back to previous page.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "close_popups",
+        "module": "smolagents.vision_web_browser",
+        "path": "src/smolagents/vision_web_browser.py",
+        "line": 131,
+        "args": [],
+        "docstring": "Closes any visible modal or pop-up on the page. Use this to dismiss pop-up windows! This does not work on cookie consent banners.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "initialize_driver",
+        "module": "smolagents.vision_web_browser",
+        "path": "src/smolagents/vision_web_browser.py",
+        "line": 138,
+        "args": [],
+        "docstring": "Initialize the Selenium WebDriver.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "initialize_agent",
+        "module": "smolagents.vision_web_browser",
+        "path": "src/smolagents/vision_web_browser.py",
+        "line": 148,
+        "args": [
+          "model"
+        ],
+        "docstring": "Initialize the CodeAgent with the specified model.",
+        "verified_by": "draft"
+      },
+      {
+        "name": "run_webagent",
+        "module": "smolagents.vision_web_browser",
+        "path": "src/smolagents/vision_web_browser.py",
+        "line": 217,
+        "args": [
+          "prompt",
+          "model_type",
+          "model_id",
+          "provider",
+          "api_base",
+          "api_key"
+        ],
+        "docstring": "",
+        "verified_by": "draft"
+      },
+      {
+        "name": "main",
+        "module": "smolagents.vision_web_browser",
+        "path": "src/smolagents/vision_web_browser.py",
+        "line": 240,
+        "args": [],
+        "docstring": "",
+        "verified_by": "draft"
+      }
+    ],
+    "import_graph": [
+      {
+        "source": "src/smolagents/__init__.py",
+        "module": "smolagents",
+        "imports": [
+          {
+            "target": "smolagents.agent_types",
+            "names": [
+              "*"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.agents",
+            "names": [
+              "*"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.cli",
+            "names": [
+              "*"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.default_tools",
+            "names": [
+              "*"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.gradio_ui",
+            "names": [
+              "*"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.local_python_executor",
+            "names": [
+              "*"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.mcp_client",
+            "names": [
+              "*"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.memory",
+            "names": [
+              "*"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.models",
+            "names": [
+              "*"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.monitoring",
+            "names": [
+              "*"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.remote_executors",
+            "names": [
+              "*"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.serialization",
+            "names": [
+              "*"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.tools",
+            "names": [
+              "*"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.utils",
+            "names": [
+              "*"
+            ],
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "source": "src/smolagents/__main__.py",
+        "module": "smolagents.__main__",
+        "imports": [
+          {
+            "target": "smolagents.cli",
+            "names": [
+              "main"
+            ],
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "source": "src/smolagents/_function_type_hints_utils.py",
+        "module": "smolagents._function_type_hints_utils",
+        "imports": [],
+        "verified_by": "draft"
+      },
+      {
+        "source": "src/smolagents/agent_types.py",
+        "module": "smolagents.agent_types",
+        "imports": [
+          {
+            "target": "smolagents.utils",
+            "names": [
+              "_is_package_available"
+            ],
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "source": "src/smolagents/agents.py",
+        "module": "smolagents.agents",
+        "imports": [
+          {
+            "target": "smolagents.agent_types",
+            "names": [
+              "AgentAudio",
+              "AgentImage",
+              "handle_agent_output_types"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.default_tools",
+            "names": [
+              "FinalAnswerTool",
+              "TOOL_MAPPING"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.local_python_executor",
+            "names": [
+              "BASE_BUILTIN_MODULES",
+              "LocalPythonExecutor",
+              "PythonExecutor",
+              "fix_final_answer_code"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.memory",
+            "names": [
+              "ActionStep",
+              "AgentMemory",
+              "CallbackRegistry",
+              "FinalAnswerStep",
+              "MemoryStep",
+              "PlanningStep",
+              "SystemPromptStep",
+              "TaskStep",
+              "Timing",
+              "ToolCall"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.models",
+            "names": [
+              "CODEAGENT_RESPONSE_FORMAT",
+              "ChatMessage",
+              "ChatMessageStreamDelta",
+              "ChatMessageToolCall",
+              "MODEL_REGISTRY",
+              "MessageRole",
+              "Model",
+              "agglomerate_stream_deltas",
+              "parse_json_if_needed"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.monitoring",
+            "names": [
+              "AgentLogger",
+              "LogLevel",
+              "Monitor",
+              "TokenUsage",
+              "YELLOW_HEX"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.remote_executors",
+            "names": [
+              "BlaxelExecutor",
+              "DockerExecutor",
+              "E2BExecutor",
+              "ModalExecutor"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.tools",
+            "names": [
+              "BaseTool",
+              "Tool",
+              "validate_tool_arguments"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.utils",
+            "names": [
+              "AgentError",
+              "AgentExecutionError",
+              "AgentGenerationError",
+              "AgentMaxStepsError",
+              "AgentParsingError",
+              "AgentToolCallError",
+              "AgentToolExecutionError",
+              "create_agent_gradio_app_template",
+              "extract_code_from_text",
+              "is_valid_name",
+              "make_init_file",
+              "parse_code_blobs",
+              "truncate_content"
+            ],
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "source": "src/smolagents/cli.py",
+        "module": "smolagents.cli",
+        "imports": [
+          {
+            "target": "smolagents",
+            "names": [
+              "CodeAgent",
+              "InferenceClientModel",
+              "LiteLLMModel",
+              "Model",
+              "OpenAIModel",
+              "Tool",
+              "ToolCallingAgent",
+              "TransformersModel"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.default_tools",
+            "names": [
+              "TOOL_MAPPING"
+            ],
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "source": "src/smolagents/default_tools.py",
+        "module": "smolagents.default_tools",
+        "imports": [
+          {
+            "target": "smolagents.agent_types",
+            "names": [
+              "AgentAudio"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.local_python_executor",
+            "names": [
+              "BASE_BUILTIN_MODULES",
+              "BASE_PYTHON_TOOLS",
+              "MAX_EXECUTION_TIME_SECONDS",
+              "evaluate_python_code"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.tools",
+            "names": [
+              "PipelineTool",
+              "Tool"
+            ],
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "source": "src/smolagents/gradio_ui.py",
+        "module": "smolagents.gradio_ui",
+        "imports": [
+          {
+            "target": "smolagents.agent_types",
+            "names": [
+              "AgentAudio",
+              "AgentImage",
+              "AgentText"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.agents",
+            "names": [
+              "MultiStepAgent",
+              "PlanningStep"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.memory",
+            "names": [
+              "ActionStep",
+              "FinalAnswerStep"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.models",
+            "names": [
+              "ChatMessageStreamDelta",
+              "MessageRole",
+              "agglomerate_stream_deltas"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.utils",
+            "names": [
+              "_is_package_available"
+            ],
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "source": "src/smolagents/local_python_executor.py",
+        "module": "smolagents.local_python_executor",
+        "imports": [
+          {
+            "target": "smolagents.tools",
+            "names": [
+              "Tool"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.utils",
+            "names": [
+              "BASE_BUILTIN_MODULES",
+              "truncate_content"
+            ],
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "source": "src/smolagents/mcp_client.py",
+        "module": "smolagents.mcp_client",
+        "imports": [
+          {
+            "target": "smolagents.tools",
+            "names": [
+              "Tool"
+            ],
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "source": "src/smolagents/memory.py",
+        "module": "smolagents.memory",
+        "imports": [
+          {
+            "target": "smolagents.models",
+            "names": [
+              "ChatMessage",
+              "MessageRole",
+              "get_dict_from_nested_dataclasses"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.monitoring",
+            "names": [
+              "AgentLogger",
+              "LogLevel",
+              "Timing",
+              "TokenUsage"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.utils",
+            "names": [
+              "AgentError",
+              "make_json_serializable"
+            ],
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "source": "src/smolagents/models.py",
+        "module": "smolagents.models",
+        "imports": [
+          {
+            "target": "smolagents.monitoring",
+            "names": [
+              "TokenUsage"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.tools",
+            "names": [
+              "Tool"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.utils",
+            "names": [
+              "RateLimiter",
+              "Retrying",
+              "_is_package_available",
+              "encode_image_base64",
+              "make_image_url",
+              "parse_json_blob"
+            ],
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "source": "src/smolagents/monitoring.py",
+        "module": "smolagents.monitoring",
+        "imports": [
+          {
+            "target": "smolagents.utils",
+            "names": [
+              "sanitize_for_rich"
+            ],
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "source": "src/smolagents/remote_executors.py",
+        "module": "smolagents.remote_executors",
+        "imports": [
+          {
+            "target": "smolagents.default_tools",
+            "names": [
+              "FinalAnswerTool"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.local_python_executor",
+            "names": [
+              "CodeOutput",
+              "PythonExecutor"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.monitoring",
+            "names": [
+              "LogLevel"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.serialization",
+            "names": [
+              "SafeSerializer",
+              "SerializationError"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.tools",
+            "names": [
+              "Tool",
+              "get_tools_definition_code"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.utils",
+            "names": [
+              "AgentError"
+            ],
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "source": "src/smolagents/serialization.py",
+        "module": "smolagents.serialization",
+        "imports": [],
+        "verified_by": "draft"
+      },
+      {
+        "source": "src/smolagents/tool_validation.py",
+        "module": "smolagents.tool_validation",
+        "imports": [
+          {
+            "target": "smolagents.utils",
+            "names": [
+              "BASE_BUILTIN_MODULES",
+              "get_source",
+              "is_valid_name"
+            ],
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "source": "src/smolagents/tools.py",
+        "module": "smolagents.tools",
+        "imports": [
+          {
+            "target": "smolagents._function_type_hints_utils",
+            "names": [
+              "TypeHintParsingException",
+              "_convert_type_hints_to_json_schema",
+              "_get_json_schema_type",
+              "get_imports",
+              "get_json_schema"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.agent_types",
+            "names": [
+              "AgentAudio",
+              "AgentImage",
+              "handle_agent_input_types",
+              "handle_agent_output_types"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.tool_validation",
+            "names": [
+              "MethodChecker",
+              "validate_tool_attributes"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.utils",
+            "names": [
+              "BASE_BUILTIN_MODULES",
+              "_is_package_available",
+              "get_source",
+              "instance_to_source",
+              "is_valid_name"
+            ],
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "source": "src/smolagents/utils.py",
+        "module": "smolagents.utils",
+        "imports": [
+          {
+            "target": "smolagents.memory",
+            "names": [
+              "AgentLogger"
+            ],
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "source": "src/smolagents/vision_web_browser.py",
+        "module": "smolagents.vision_web_browser",
+        "imports": [
+          {
+            "target": "smolagents",
+            "names": [
+              "CodeAgent",
+              "WebSearchTool",
+              "tool"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.agents",
+            "names": [
+              "ActionStep"
+            ],
+            "verified_by": "draft"
+          },
+          {
+            "target": "smolagents.cli",
+            "names": [
+              "load_model"
+            ],
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      }
+    ],
+    "approximate_callers": [
+      {
+        "symbol": "AgentMemory",
+        "approximate": true,
+        "callers": [
+          {
+            "module": "smolagents.agents",
+            "path": "src/smolagents/agents.py",
+            "line": 343,
+            "caller": "MultiStepAgent.__init__",
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "symbol": "FinalAnswerStep",
+        "approximate": true,
+        "callers": [
+          {
+            "module": "smolagents.agents",
+            "path": "src/smolagents/agents.py",
+            "line": 611,
+            "caller": "MultiStepAgent._run_stream",
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "symbol": "TaskStep",
+        "approximate": true,
+        "callers": [
+          {
+            "module": "smolagents.agents",
+            "path": "src/smolagents/agents.py",
+            "line": 490,
+            "caller": "MultiStepAgent.run",
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "symbol": "InferenceClientModel",
+        "approximate": true,
+        "callers": [
+          {
+            "module": "smolagents.cli",
+            "path": "src/smolagents/cli.py",
+            "line": 210,
+            "caller": "load_model",
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "symbol": "load_model",
+        "approximate": true,
+        "callers": [
+          {
+            "module": "smolagents.cli",
+            "path": "src/smolagents/cli.py",
+            "line": 232,
+            "caller": "run_smolagent",
+            "verified_by": "draft"
+          },
+          {
+            "module": "smolagents.vision_web_browser",
+            "path": "src/smolagents/vision_web_browser.py",
+            "line": 229,
+            "caller": "run_webagent",
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "symbol": "get_source",
+        "approximate": true,
+        "callers": [
+          {
+            "module": "smolagents.tool_validation",
+            "path": "src/smolagents/tool_validation.py",
+            "line": 227,
+            "caller": "validate_tool_attributes",
+            "verified_by": "draft"
+          },
+          {
+            "module": "smolagents.tools",
+            "path": "src/smolagents/tools.py",
+            "line": 297,
+            "caller": "Tool.to_dict",
+            "verified_by": "draft"
+          },
+          {
+            "module": "smolagents.tools",
+            "path": "src/smolagents/tools.py",
+            "line": 307,
+            "caller": "Tool.to_dict",
+            "verified_by": "draft"
+          },
+          {
+            "module": "smolagents.utils",
+            "path": "src/smolagents/utils.py",
+            "line": 341,
+            "caller": "instance_to_source",
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "symbol": "populate_template",
+        "approximate": true,
+        "callers": [
+          {
+            "module": "smolagents.agents",
+            "path": "src/smolagents/agents.py",
+            "line": 652,
+            "caller": "MultiStepAgent._generate_planning_step",
+            "verified_by": "draft"
+          },
+          {
+            "module": "smolagents.agents",
+            "path": "src/smolagents/agents.py",
+            "line": 692,
+            "caller": "MultiStepAgent._generate_planning_step",
+            "verified_by": "draft"
+          },
+          {
+            "module": "smolagents.agents",
+            "path": "src/smolagents/agents.py",
+            "line": 703,
+            "caller": "MultiStepAgent._generate_planning_step",
+            "verified_by": "draft"
+          },
+          {
+            "module": "smolagents.agents",
+            "path": "src/smolagents/agents.py",
+            "line": 841,
+            "caller": "MultiStepAgent.provide_final_answer",
+            "verified_by": "draft"
+          },
+          {
+            "module": "smolagents.agents",
+            "path": "src/smolagents/agents.py",
+            "line": 874,
+            "caller": "MultiStepAgent.__call__",
+            "verified_by": "draft"
+          },
+          {
+            "module": "smolagents.agents",
+            "path": "src/smolagents/agents.py",
+            "line": 883,
+            "caller": "MultiStepAgent.__call__",
+            "verified_by": "draft"
+          },
+          {
+            "module": "smolagents.agents",
+            "path": "src/smolagents/agents.py",
+            "line": 1268,
+            "caller": "ToolCallingAgent.initialize_system_prompt",
+            "verified_by": "draft"
+          },
+          {
+            "module": "smolagents.agents",
+            "path": "src/smolagents/agents.py",
+            "line": 1623,
+            "caller": "CodeAgent.initialize_system_prompt",
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      },
+      {
+        "symbol": "load_tool",
+        "approximate": true,
+        "callers": [],
+        "verified_by": "draft"
+      },
+      {
+        "symbol": "validate_tool_attributes",
+        "approximate": true,
+        "callers": [
+          {
+            "module": "smolagents.tools",
+            "path": "src/smolagents/tools.py",
+            "line": 353,
+            "caller": "Tool.to_dict",
+            "verified_by": "draft"
+          },
+          {
+            "module": "smolagents.tools",
+            "path": "src/smolagents/tools.py",
+            "line": 1338,
+            "caller": "get_tools_definition_code",
+            "verified_by": "draft"
+          }
+        ],
+        "verified_by": "draft"
+      }
+    ],
+    "largest_files": [
+      {
+        "path": "src/smolagents/models.py",
+        "module": "smolagents.models",
+        "lines": 2327,
+        "verified_by": "draft"
+      },
+      {
+        "path": "src/smolagents/agents.py",
+        "module": "smolagents.agents",
+        "lines": 1815,
+        "verified_by": "draft"
+      },
+      {
+        "path": "src/smolagents/local_python_executor.py",
+        "module": "smolagents.local_python_executor",
+        "lines": 1796,
+        "verified_by": "draft"
+      },
+      {
+        "path": "src/smolagents/tools.py",
+        "module": "smolagents.tools",
+        "lines": 1422,
+        "verified_by": "draft"
+      },
+      {
+        "path": "src/smolagents/remote_executors.py",
+        "module": "smolagents.remote_executors",
+        "lines": 1076,
+        "verified_by": "draft"
+      },
+      {
+        "path": "src/smolagents/default_tools.py",
+        "module": "smolagents.default_tools",
+        "lines": 698,
+        "verified_by": "draft"
+      },
+      {
+        "path": "src/smolagents/utils.py",
+        "module": "smolagents.utils",
+        "lines": 606,
+        "verified_by": "draft"
+      },
+      {
+        "path": "src/smolagents/serialization.py",
+        "module": "smolagents.serialization",
+        "lines": 514,
+        "verified_by": "draft"
+      },
+      {
+        "path": "src/smolagents/gradio_ui.py",
+        "module": "smolagents.gradio_ui",
+        "lines": 464,
+        "verified_by": "draft"
+      },
+      {
+        "path": "src/smolagents/_function_type_hints_utils.py",
+        "module": "smolagents._function_type_hints_utils",
+        "lines": 431,
+        "verified_by": "draft"
+      }
+    ]
+  }
+}

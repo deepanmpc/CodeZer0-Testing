@@ -1,0 +1,14 @@
+I’ll inspect pyproject.toml and report the six declared runtime dependencies.
+
+
+Ran
+/bin/zsh -lc "sed -n '/"'^'"\\[project\\]/,/"'^…
+The six runtime dependencies are:
+
+huggingface-hub>=0.31.2
+requests>=2.32.3
+rich>=13.9.4
+jinja2>=3.1.4
+pillow>=10.0.1
+python-dotenv
+8s

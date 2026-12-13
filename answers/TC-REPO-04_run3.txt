@@ -1,0 +1,9 @@
+ShopLite stores data in an InMemoryDatabase (shoplite/db.py) using Python dictionaries:
+
+- _users: users keyed by ID
+- _orders: orders keyed by ID
+- _user_ids_by_email: normalized email lookup index
+
+The demo startup creates the store, seeds three users, and adds a sample order (shoplite/main.py). The API router can also create its own in-memory store or accept one via dependency injection (shoplite/api/routes.py).
+
+No external database is required. There is no SQLite, PostgreSQL, MongoDB, ORM, or database driver in requirements.txt. Data is process-local and is lost when the application exits or the store is reset.

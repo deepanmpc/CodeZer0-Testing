@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+
+# Secrets and local configuration
+.env
+.env.*
+
+# Code0 / VS Code auth state
+*auth-state*
+*Code0*auth*
+*code0*auth*
+
+# Clean-profile directories if created inside the project
+.vscode-profile/
+.vscode-extensions/
+
+# Evidence recordings only (screenshots are proof and are committed)
+evidence/*.mp4
+
+# Cloned repositories: keep source as plain files, drop nested git data
+test-repo/.git/
+oracle-repo/.git/
+
+# macOS
+.DS_Store
+
+# Node packages (only if optional automation adds them)
+node_modules/
+
+# Local tool state
+.freebuff/
+.clipping/
+*.textClipping

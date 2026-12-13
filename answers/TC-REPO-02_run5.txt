@@ -1,0 +1,11 @@
+I’ll scan the tracked files under src/smolagents, count their lines, and report the top three.
+
+
+Ran
+/bin/zsh -lc 'find src/smolagents -type f -prin…
+The three largest files under src/smolagents are:
+
+models.py — 2,327 lines
+agents.py — 1,815 lines
+local_python_executor.py — 1,796 lines
+1m 4s

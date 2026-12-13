@@ -1,0 +1,4 @@
+The two functions are:
+
+- shoplite/services/pricing.py:18 — calculates line-item subtotal plus tax only.
+- shoplite/services/orders.py:75 — calculates order subtotal plus tax and includes shipping by default (include_shipping=True).

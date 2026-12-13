@@ -1,0 +1,25 @@
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["oracle-repo", "tools", "automation"]
+extend-exclude = [
+  "test-repo",
+  ".venv",
+  "venv",
+  "out",
+  "evidence",
+  "node_modules",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tools/build_workbook.py" = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["oracle-repo/tests", "tools/tests"]
+norecursedirs = ["test-repo", ".venv", "venv", "node_modules"]

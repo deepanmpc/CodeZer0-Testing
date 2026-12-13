@@ -1,0 +1,11 @@
+I’ll trace the python -m smolagents module entry point in the checkout and follow it to the function it invokes.
+
+
+Ran 4 commands
+python -m smolagents runs:
+
+File: src/smolagents/__main__.py
+It imports and calls: smolagents.cli.main()
+The implementation is src/smolagents/cli.py, where main() parses arguments and eventually calls run_smolagent(...).
+
+18s · 14k tokens · 4 tools

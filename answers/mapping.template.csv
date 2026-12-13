@@ -1,0 +1,25 @@
+TC-ID,GT-ID or RT-ID,repo
+TC-REPO-01,RT-04,smolagents
+TC-REPO-02,RT-03,smolagents
+TC-REPO-03,GT-RO-02,oracle
+TC-REPO-04,GT-RO-05,oracle
+TC-REPO-05,RT-01,smolagents
+TC-FILE-01,RT-08,smolagents
+TC-FILE-02,RT-09,smolagents
+TC-FILE-03,GT-FL-02,oracle
+TC-FILE-04,GT-FN-01,oracle
+TC-FILE-05,RT-06,smolagents
+TC-XFILE-01,RT-12,smolagents
+TC-XFILE-02,RT-13,smolagents
+TC-XFILE-03,RT-14,smolagents
+TC-XFILE-04,GT-XF-01,oracle
+TC-XFILE-05,GT-XF-08,oracle
+TC-DEP-01,RT-16,smolagents
+TC-DEP-02,RT-17,smolagents
+TC-DEP-03,GT-DP-01,oracle
+TC-DEP-04,GT-DP-02,oracle
+TC-FUP-01,RT-18,smolagents
+TC-FUP-02,RT-19,smolagents
+TC-FUP-03,RT-20,smolagents
+TC-FUP-04,RT-08,smolagents
+TC-FUP-05,GT-TR-01,oracle

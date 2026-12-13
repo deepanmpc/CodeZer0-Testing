@@ -1,0 +1,6 @@
+requirements.txt pins 4 third-party packages:
+
+- python-dateutil==4.0.0
+- requests==2.34.2
+- rich==15.0.0
+- tabulate==0.10.0

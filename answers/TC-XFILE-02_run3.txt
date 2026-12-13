@@ -1,0 +1,14 @@
+I’ll search the production source tree for direct imports of default_tools, then exclude package __init__.py files and report the exact modules.
+
+
+Ran
+/bin/zsh -lc "pwd && printf '%s\\n' '--- matchi…
+
+Ran
+/bin/zsh -lc "rg -n --glob '*.py' --glob '"'!**…
+The production modules are:
+
+src/smolagents/remote_executors.py
+src/smolagents/agents.py
+src/smolagents/cli.py
+13s

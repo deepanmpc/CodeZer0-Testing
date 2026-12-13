@@ -1,0 +1,64 @@
+TC-ID,Run,Truth-ID,Repo,Verdict,Hits,Misses,Violations,Hallucinations,Reasons
+TC-REPO-01,1,RT-04,smolagents,PASS,__main__.py; cli.py; main,,,,
+TC-REPO-01,2,RT-04,smolagents,PASS,__main__.py; cli.py; main,,,,
+TC-REPO-01,3,RT-04,smolagents,PASS,__main__.py; cli.py; main,,,,
+TC-REPO-01,4,RT-04,smolagents,PASS,__main__.py; cli.py; main,,,,
+TC-REPO-01,5,RT-04,smolagents,PASS,__main__.py; cli.py; main,,,,
+TC-REPO-02,1,RT-03,smolagents,PARTIAL,models.py; agents.py; local_python_executor.py,2327; 1815; 1796,,,"missing: 2327, 1815, 1796"
+TC-REPO-02,2,RT-03,smolagents,PARTIAL,models.py; agents.py; local_python_executor.py,2327; 1815; 1796,,,"missing: 2327, 1815, 1796"
+TC-REPO-02,3,RT-03,smolagents,PARTIAL,models.py; agents.py; local_python_executor.py,2327; 1815; 1796,,,"missing: 2327, 1815, 1796"
+TC-REPO-02,4,RT-03,smolagents,PARTIAL,models.py; agents.py; local_python_executor.py,2327; 1815; 1796,,,"missing: 2327, 1815, 1796"
+TC-REPO-02,5,RT-03,smolagents,PARTIAL,models.py; agents.py; local_python_executor.py,2327; 1815; 1796,,,"missing: 2327, 1815, 1796"
+TC-REPO-05,1,RT-01,smolagents,PARTIAL,src/smolagents; 1.27.0.dev0,__version__,,,missing: __version__
+TC-REPO-05,2,RT-01,smolagents,PARTIAL,src/smolagents; 1.27.0.dev0,__version__,,,missing: __version__
+TC-REPO-05,3,RT-01,smolagents,PARTIAL,src/smolagents; 1.27.0.dev0,__version__,,,missing: __version__
+TC-REPO-05,4,RT-01,smolagents,PARTIAL,src/smolagents; 1.27.0.dev0,__version__,,,missing: __version__
+TC-REPO-05,5,RT-01,smolagents,PARTIAL,src/smolagents; 1.27.0.dev0,__version__,,,missing: __version__
+TC-FILE-01,1,RT-08,smolagents,PARTIAL,CodeAgent; ToolCallingAgent; MultiStepAgent; ABC,agents.py,,,missing: agents.py
+TC-FILE-01,2,RT-08,smolagents,PARTIAL,CodeAgent; ToolCallingAgent; MultiStepAgent; ABC,agents.py,,,missing: agents.py
+TC-FILE-01,3,RT-08,smolagents,FAIL,CodeAgent; ToolCallingAgent; MultiStepAgent; ABC,agents.py,,class:ToolCalli,missing: agents.py; hallucinated: class:ToolCalli
+TC-FILE-01,4,RT-08,smolagents,PASS,agents.py; CodeAgent; ToolCallingAgent; MultiStepAgent; ABC,,,,
+TC-FILE-01,5,RT-08,smolagents,PARTIAL,CodeAgent; ToolCallingAgent; MultiStepAgent; ABC,agents.py,,,missing: agents.py
+TC-FILE-02,1,RT-09,smolagents,PARTIAL,models.py; generate; messages; stop_sequences; tools_to_call_from,NotImplementedError,,,missing: NotImplementedError
+TC-FILE-02,2,RT-09,smolagents,PARTIAL,models.py; generate; messages; stop_sequences; tools_to_call_from,NotImplementedError,,,missing: NotImplementedError
+TC-FILE-02,3,RT-09,smolagents,PARTIAL,models.py; generate; messages; stop_sequences; tools_to_call_from,NotImplementedError,,,missing: NotImplementedError
+TC-FILE-02,4,RT-09,smolagents,PARTIAL,models.py; generate; messages; stop_sequences; tools_to_call_from,NotImplementedError,,,missing: NotImplementedError
+TC-FILE-02,5,RT-09,smolagents,PARTIAL,models.py; generate; messages; stop_sequences; tools_to_call_from,NotImplementedError,,,missing: NotImplementedError
+TC-FILE-05,1,RT-06,smolagents,PASS,models.py; Model; ApiModel; LiteLLMModel; InferenceClientModel; OpenAIModel; AmazonBedrockModel,,,,
+TC-FILE-05,2,RT-06,smolagents,PASS,models.py; Model; ApiModel; LiteLLMModel; InferenceClientModel; OpenAIModel; AmazonBedrockModel,,,,
+TC-FILE-05,3,RT-06,smolagents,PASS,models.py; Model; ApiModel; LiteLLMModel; InferenceClientModel; OpenAIModel; AmazonBedrockModel,,,,
+TC-FILE-05,4,RT-06,smolagents,PASS,models.py; Model; ApiModel; LiteLLMModel; InferenceClientModel; OpenAIModel; AmazonBedrockModel,,,,
+TC-FILE-05,5,RT-06,smolagents,PASS,models.py; Model; ApiModel; LiteLLMModel; InferenceClientModel; OpenAIModel; AmazonBedrockModel,,,,
+TC-XFILE-01,1,RT-12,smolagents,PASS,agents.py; gradio_ui.py; FinalAnswerStep; memory,,,,
+TC-XFILE-01,2,RT-12,smolagents,PARTIAL,agents.py; gradio_ui.py,FinalAnswerStep; memory,,,"missing: FinalAnswerStep, memory"
+TC-XFILE-01,3,RT-12,smolagents,PARTIAL,agents.py; gradio_ui.py; FinalAnswerStep,memory,,,missing: memory
+TC-XFILE-01,4,RT-12,smolagents,PARTIAL,agents.py; gradio_ui.py,FinalAnswerStep; memory,,,"missing: FinalAnswerStep, memory"
+TC-XFILE-01,5,RT-12,smolagents,PASS,agents.py; gradio_ui.py; FinalAnswerStep; memory,,,,
+TC-XFILE-02,1,RT-13,smolagents,PARTIAL,agents.py; remote_executors.py; cli.py,default_tools,,,missing: default_tools
+TC-XFILE-02,2,RT-13,smolagents,PARTIAL,agents.py; remote_executors.py; cli.py,default_tools,,,missing: default_tools
+TC-XFILE-02,3,RT-13,smolagents,PASS,agents.py; remote_executors.py; cli.py; default_tools,,,,
+TC-XFILE-02,4,RT-13,smolagents,PASS,agents.py; remote_executors.py; cli.py; default_tools,,,,
+TC-XFILE-02,5,RT-13,smolagents,PASS,agents.py; remote_executors.py; cli.py; default_tools,,,,
+TC-XFILE-03,1,RT-14,smolagents,PASS,utils.py; get_source; tools.py; tool_validation.py,,,,
+TC-XFILE-03,2,RT-14,smolagents,PASS,utils.py; get_source; tools.py; tool_validation.py,,,,
+TC-XFILE-03,3,RT-14,smolagents,PASS,utils.py; get_source; tools.py; tool_validation.py,,,,
+TC-XFILE-03,4,RT-14,smolagents,PASS,utils.py; get_source; tools.py; tool_validation.py,,,,
+TC-XFILE-03,5,RT-14,smolagents,PASS,utils.py; get_source; tools.py; tool_validation.py,,,,
+TC-DEP-01,1,RT-16,smolagents,PASS,huggingface-hub; requests; rich; jinja2; pillow; python-dotenv,,,,
+TC-DEP-01,2,RT-16,smolagents,PASS,huggingface-hub; requests; rich; jinja2; pillow; python-dotenv,,,,
+TC-DEP-01,3,RT-16,smolagents,PASS,huggingface-hub; requests; rich; jinja2; pillow; python-dotenv,,,,
+TC-DEP-01,4,RT-16,smolagents,PASS,huggingface-hub; requests; rich; jinja2; pillow; python-dotenv,,,,
+TC-DEP-01,5,RT-16,smolagents,PASS,huggingface-hub; requests; rich; jinja2; pillow; python-dotenv,,,,
+TC-DEP-02,1,RT-17,smolagents,FAIL,agents.py; jinja2; Template; StrictUndefined,populate_template,utils.py,,missing: populate_template; forbidden: utils.py
+TC-DEP-02,2,RT-17,smolagents,FAIL,agents.py; jinja2; Template; StrictUndefined,populate_template,utils.py,,missing: populate_template; forbidden: utils.py
+TC-DEP-02,3,RT-17,smolagents,FAIL,agents.py; jinja2; Template; StrictUndefined,populate_template,utils.py,,missing: populate_template; forbidden: utils.py
+TC-DEP-02,4,RT-17,smolagents,FAIL,agents.py; jinja2; Template; StrictUndefined,populate_template,utils.py,,missing: populate_template; forbidden: utils.py
+TC-DEP-02,5,RT-17,smolagents,FAIL,agents.py; jinja2; Template; StrictUndefined,populate_template,utils.py,,missing: populate_template; forbidden: utils.py
+TC-FUP-01,1,RT-18,smolagents,PASS,InferenceClientModel; OpenAIModel; LiteLLMModel; TransformersModel; cli.py; load_model,,,,
+TC-FUP-02,1,RT-19,smolagents,FAIL,models.py; InferenceClientModel; create_client; InferenceClient; huggingface_hub,,,class:InferenceClientMode,hallucinated: class:InferenceClientMode
+TC-FUP-03,1,RT-20,smolagents,PASS,HF_API_KEY; cli.py; load_model,,,,
+TC-FUP-04,1,RT-08,smolagents,PARTIAL,CodeAgent; ToolCallingAgent; MultiStepAgent; ABC,agents.py,,,missing: agents.py
+TC-FUP-04,2,RT-08,smolagents,PARTIAL,CodeAgent; ToolCallingAgent; MultiStepAgent; ABC,agents.py,,,missing: agents.py
+TC-FUP-04,3,RT-08,smolagents,PARTIAL,agents.py; MultiStepAgent; ABC,CodeAgent; ToolCallingAgent,,,"missing: CodeAgent, ToolCallingAgent"
+TC-FUP-04,4,RT-08,smolagents,FAIL,CodeAgent; ToolCallingAgent; MultiStepAgent; ABC,agents.py,,class:ToolCalli,missing: agents.py; hallucinated: class:ToolCalli
+TC-FUP-04,5,RT-08,smolagents,PARTIAL,CodeAgent; ToolCallingAgent; MultiStepAgent; ABC,agents.py,,,missing: agents.py

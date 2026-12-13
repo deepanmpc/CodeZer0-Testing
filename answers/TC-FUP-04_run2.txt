@@ -1,0 +1,5 @@
+I’ll inspect the repository definitions and their inheritance directly.
+
+
+Ran 3 commands
+CodeAgent and ToolCallingAgent both inherit from MultiStepAgent. It is abstract: MultiStepAgent extends ABC and declares initialize_system_prompt() with @abstractmethod.

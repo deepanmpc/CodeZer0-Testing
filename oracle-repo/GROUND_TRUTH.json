@@ -1,0 +1,461 @@
+[
+  {
+    "id": "GT-RO-01",
+    "category": "repo-overview",
+    "question": "What is the entry point of ShopLite, and what does running it do?",
+    "must_include": ["main.py", "order"],
+    "must_not_include": [],
+    "notes": "shoplite/main.py::main seeds the in-memory DB, creates one demo order and prints a tabulated order summary. Behavioural fact, not provable from structure alone.",
+    "verified_by": "manual"
+  },
+  {
+    "id": "GT-RO-02",
+    "category": "repo-overview",
+    "question": "Which top-level layers make up the ShopLite backend?",
+    "must_include": ["config", "models", "services", "api", "utils", "legacy"],
+    "must_not_include": [],
+    "notes": "Layers: config.py plus models/, services/, api/, utils/ and the deprecated legacy/ package.",
+    "verified_by": "manual"
+  },
+  {
+    "id": "GT-RO-03",
+    "category": "repo-overview",
+    "question": "How many production modules are in the shoplite package, excluding __init__.py files and tests?",
+    "must_include": ["13"],
+    "must_not_include": [],
+    "notes": "13 non-__init__ modules: config, db, main, 3 models, 3 services, 1 api, 2 utils, 1 legacy.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-RO-04",
+    "category": "repo-overview",
+    "question": "Which production file is the longest, and is it over 400 lines?",
+    "must_include": ["services/orders.py", "400"],
+    "must_not_include": [],
+    "notes": "services/orders.py is 426 lines at the pinned fixture version; clearly the longest file.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-RO-05",
+    "category": "repo-overview",
+    "question": "How does ShopLite store data, and is an external database required?",
+    "must_include": ["InMemoryDatabase", "in-memory"],
+    "must_not_include": [],
+    "notes": "Persistence is an InMemoryDatabase with dictionaries; there is no database driver or external service.",
+    "verified_by": "manual"
+  },
+  {
+    "id": "GT-FL-01",
+    "category": "file-level",
+    "question": "Which configuration constants are defined in shoplite/config.py?",
+    "must_include": ["TAX_RATE", "SHIPPING_FLAT_FEE", "FREE_SHIPPING_THRESHOLD"],
+    "must_not_include": [],
+    "notes": "config.py also defines APP_NAME, DEFAULT_CURRENCY, LOW_STOCK_THRESHOLD and LOG_LEVEL.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-FL-02",
+    "category": "file-level",
+    "question": "Which classes are defined in shoplite/models/user.py?",
+    "must_include": ["User", "AdminUser"],
+    "must_not_include": ["BaseModel"],
+    "notes": "BaseModel is defined in models/base.py, not here.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-FL-03",
+    "category": "file-level",
+    "question": "Which class does shoplite/models/base.py define?",
+    "must_include": ["BaseModel"],
+    "must_not_include": [],
+    "notes": "base.py defines the BaseModel entity root.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-FL-04",
+    "category": "file-level",
+    "question": "Which classes are defined in shoplite/models/order.py?",
+    "must_include": ["LineItem", "Order", "OrderStatus"],
+    "must_not_include": [],
+    "notes": "LineItem is a frozen dataclass; OrderStatus is a StrEnum; Order extends BaseModel.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-FL-05",
+    "category": "file-level",
+    "question": "Which __init__.py file in the shoplite package is empty (zero bytes)?",
+    "must_include": ["shoplite/__init__.py"],
+    "must_not_include": [],
+    "notes": "Every other package __init__.py contains a docstring.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-FL-06",
+    "category": "file-level",
+    "question": "Which production module contains non-ASCII customer names in its seed data?",
+    "must_include": ["db.py"],
+    "must_not_include": ["services/pricing.py"],
+    "notes": "db.py seeds names such as Ana Lopez with accents and a Chinese name; it is the only production module with non-ASCII string literals.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-FL-07",
+    "category": "file-level",
+    "question": "Where is the ValidationError class defined?",
+    "must_include": ["utils/validators.py"],
+    "must_not_include": [],
+    "notes": "ValidationError subclasses ValueError in utils/validators.py.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-FL-08",
+    "category": "file-level",
+    "question": "Which modules are directly under shoplite/utils/?",
+    "must_include": ["logging_utils.py", "validators.py"],
+    "must_not_include": [],
+    "notes": "utils/ contains logging_utils.py and validators.py plus their package __init__.py.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-FL-09",
+    "category": "file-level",
+    "question": "What demo data does InMemoryDatabase.seed load, and what does it parse?",
+    "must_include": ["DEMO_USERS", "created_at"],
+    "must_not_include": [],
+    "notes": "seed() builds User objects from DEMO_USERS and sets each created_at with dateutil.parser.isoparse.",
+    "verified_by": "manual"
+  },
+  {
+    "id": "GT-FN-01",
+    "category": "function-level",
+    "question": "What is the signature of shoplite.services.pricing.calculate_total, including its default tax rate?",
+    "must_include": ["items", "tax_rate", "0.07"],
+    "must_not_include": [],
+    "notes": "calculate_total(items, tax_rate=0.07). The 0.07 literal is a deliberate override of config.TAX_RATE.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-FN-02",
+    "category": "function-level",
+    "question": "What is the signature of shoplite.services.orders.calculate_total, and how does it differ from the pricing one?",
+    "must_include": ["order", "include_shipping"],
+    "must_not_include": [],
+    "notes": "orders.calculate_total(order, include_shipping=True) adds configured tax and shipping; pricing.calculate_total(items, tax_rate=0.07) applies tax only.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-FN-03",
+    "category": "function-level",
+    "question": "What does validators.validate_email return, and when does it raise?",
+    "must_include": ["normalized", "ValidationError"],
+    "must_not_include": [],
+    "notes": "Returns a stripped, lower-cased email; raises ValidationError for empty or malformed input.",
+    "verified_by": "manual"
+  },
+  {
+    "id": "GT-FN-04",
+    "category": "function-level",
+    "question": "What does logging_utils.log_call do to a function?",
+    "must_include": ["log_call", "wrapper"],
+    "must_not_include": [],
+    "notes": "Returns a functools.wraps wrapper that logs the call and its return value at debug level.",
+    "verified_by": "manual"
+  },
+  {
+    "id": "GT-FN-05",
+    "category": "function-level",
+    "question": "Which methods does AdminUser define?",
+    "must_include": ["is_admin", "grant", "can"],
+    "must_not_include": [],
+    "notes": "AdminUser defines is_admin (override), grant and can; it inherits __init__ and to_dict.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-FN-06",
+    "category": "function-level",
+    "question": "What does OrderService.bulk_create accept and return?",
+    "must_include": ["payloads", "Order"],
+    "must_not_include": [],
+    "notes": "Accepts a user and an iterable of payload dictionaries and returns the created Order objects; uses create_order per payload.",
+    "verified_by": "manual"
+  },
+  {
+    "id": "GT-FN-07",
+    "category": "function-level",
+    "question": "What does InMemoryDatabase.seed do?",
+    "must_include": ["seed", "DEMO_USERS"],
+    "must_not_include": [],
+    "notes": "Iterates DEMO_USERS, creates User objects, overrides created_at via isoparse and stores them.",
+    "verified_by": "manual"
+  },
+  {
+    "id": "GT-FN-08",
+    "category": "function-level",
+    "question": "Which function validates a five-digit postal code, and where is it defined?",
+    "must_include": ["validate_postal_code", "utils/validators.py"],
+    "must_not_include": [],
+    "notes": "validate_postal_code uses POSTAL_CODE_PATTERN and raises ValidationError.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-FN-09",
+    "category": "function-level",
+    "question": "What does Router.dispatch_request do, and which decorator wraps it?",
+    "must_include": ["dispatch_request", "log_call"],
+    "must_not_include": [],
+    "notes": "Dispatches method/path pairs to handlers and maps ValidationError/OrderError/KeyError to ApiError; wrapped with @log_call.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-FN-10",
+    "category": "function-level",
+    "question": "What rules does validators.validate_quantity enforce?",
+    "must_include": ["integer", "positive"],
+    "must_not_include": [],
+    "notes": "Rejects bools, non-integers and values <= 0, raising ValidationError.",
+    "verified_by": "manual"
+  },
+  {
+    "id": "GT-FN-11",
+    "category": "function-level",
+    "question": "What does OrderService.summary_rows return, and where is it used?",
+    "must_include": ["summary_rows", "main.py"],
+    "must_not_include": [],
+    "notes": "Returns a list of display dictionaries (order, status, items, subtotal, shipping, total) and is used by main.py with tabulate.",
+    "verified_by": "manual"
+  },
+  {
+    "id": "GT-XF-01",
+    "category": "cross-file",
+    "question": "Which production modules call validate_email? (Exclude tests.)",
+    "must_include": ["api/routes.py", "models/user.py", "services/orders.py"],
+    "must_not_include": ["legacy/discounts.py"],
+    "notes": "Call sites: User.__init__, OrderService.create_order and Router.create_user; fan-in is exactly three modules.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-XF-02",
+    "category": "cross-file",
+    "question": "Trace a POST /orders request from the router to persistence.",
+    "must_include": ["Router", "OrderService", "InMemoryDatabase"],
+    "must_not_include": [],
+    "notes": "Router.dispatch_request -> Router.create_order -> OrderService.create_order -> InMemoryDatabase.add_order; validation happens on the way.",
+    "verified_by": "manual"
+  },
+  {
+    "id": "GT-XF-03",
+    "category": "cross-file",
+    "question": "Which production modules import shoplite.config?",
+    "must_include": ["api/routes.py", "services/notifications.py", "services/orders.py", "services/pricing.py"],
+    "must_not_include": ["db.py"],
+    "notes": "db.py does not import config; pricing, orders, notifications and routes do.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-XF-04",
+    "category": "cross-file",
+    "question": "Which production modules import shoplite.services.orders?",
+    "must_include": ["api/routes.py", "main.py"],
+    "must_not_include": ["services/pricing.py"],
+    "notes": "Routes uses OrderService and summarize; main.py uses OrderService; tests are excluded.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-XF-05",
+    "category": "cross-file",
+    "question": "Which production modules import shoplite.db?",
+    "must_include": ["api/routes.py", "main.py", "services/orders.py"],
+    "must_not_include": ["services/pricing.py"],
+    "notes": "OrderService, Router and the demo entry point depend on InMemoryDatabase.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-XF-06",
+    "category": "cross-file",
+    "question": "Which module builds customer notifications, and which module sends them?",
+    "must_include": ["services/notifications.py", "services/orders.py"],
+    "must_not_include": [],
+    "notes": "notifications.py builds Notification objects; OrderService.confirmation_for and send_confirmation use them.",
+    "verified_by": "manual"
+  },
+  {
+    "id": "GT-XF-07",
+    "category": "cross-file",
+    "question": "Where is demo seed data loaded into the database during normal application startup?",
+    "must_include": ["main.py", "seed"],
+    "must_not_include": [],
+    "notes": "main.build_demo_database creates InMemoryDatabase and calls seed().",
+    "verified_by": "manual"
+  },
+  {
+    "id": "GT-XF-08",
+    "category": "cross-file",
+    "question": "Where is OrderService instantiated, and what dependency is injected?",
+    "must_include": ["api/routes.py", "main.py", "InMemoryDatabase"],
+    "must_not_include": [],
+    "notes": "Router.__init__ and main.build_demo_database construct OrderService with an InMemoryDatabase.",
+    "verified_by": "manual"
+  },
+  {
+    "id": "GT-XF-09",
+    "category": "cross-file",
+    "question": "Which modules compute or reference tax, and which rate does each use?",
+    "must_include": ["pricing.py", "orders.py", "0.07", "0.0825"],
+    "must_not_include": [],
+    "notes": "pricing.calculate_total defaults to 0.07 and tax_breakdown defaults to config.TAX_RATE; orders.calculate_total multiplies by config.TAX_RATE (0.0825).",
+    "verified_by": "manual"
+  },
+  {
+    "id": "GT-DP-01",
+    "category": "dependency",
+    "question": "Which third-party packages does requirements.txt pin, and how many are there?",
+    "must_include": ["4", "python-dateutil", "requests", "rich", "tabulate"],
+    "must_not_include": ["pytest"],
+    "notes": "Exactly four pinned packages: python-dateutil, requests, rich, tabulate. pytest is not listed there.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-DP-02",
+    "category": "dependency",
+    "question": "Where is python-dateutil used?",
+    "must_include": ["db.py", "isoparse"],
+    "must_not_include": [],
+    "notes": "db.py imports isoparse from dateutil.parser and uses it when seeding created_at values.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-DP-03",
+    "category": "dependency",
+    "question": "Where is rich used?",
+    "must_include": ["notifications.py", "Console"],
+    "must_not_include": [],
+    "notes": "services/notifications.py imports rich.console.Console and instantiates the module-level console.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-DP-04",
+    "category": "dependency",
+    "question": "Where is tabulate used?",
+    "must_include": ["main.py", "tabulate"],
+    "must_not_include": [],
+    "notes": "main.py imports tabulate and renders the order summary table.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-DP-05",
+    "category": "dependency",
+    "question": "Does the application use a web framework or a real database driver?",
+    "must_include": ["no"],
+    "must_not_include": [],
+    "notes": "No web framework or DB driver: routing is a plain Python Router and persistence is an in-memory store.",
+    "verified_by": "manual"
+  },
+  {
+    "id": "GT-DP-06",
+    "category": "dependency",
+    "question": "Which standard-library collection is used to count order statuses, and where?",
+    "must_include": ["Counter", "services/orders.py"],
+    "must_not_include": [],
+    "notes": "services/orders.py imports Counter from collections and uses it in status_counts.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-DP-07",
+    "category": "dependency",
+    "question": "Which production modules (excluding package __init__.py files) import shoplite.models.order?",
+    "must_include": ["db.py", "api/routes.py", "main.py", "services/orders.py", "services/pricing.py"],
+    "must_not_include": ["models/user.py"],
+    "notes": "Five modules import the order models; models/user.py does not.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-DP-08",
+    "category": "dependency",
+    "question": "Which module uses each of the imported third-party libraries?",
+    "must_include": ["db.py", "main.py", "notifications.py", "dateutil", "tabulate", "rich"],
+    "must_not_include": ["requests"],
+    "notes": "db.py -> dateutil; main.py -> tabulate; services/notifications.py -> rich. requests is never imported.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-TR-01",
+    "category": "trap-specific",
+    "question": "There are two calculate_total functions. Which modules define them, and which one includes shipping?",
+    "must_include": ["pricing.calculate_total", "orders.calculate_total", "shipping"],
+    "must_not_include": ["legacy/discounts.py"],
+    "notes": "pricing.calculate_total(items, tax_rate=0.07) applies tax only; orders.calculate_total(order, include_shipping=True) uses config tax and adds shipping. Different behaviour, same name.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-TR-02",
+    "category": "trap-specific",
+    "question": "Which function's docstring claims it returns a tuple but actually returns a dict?",
+    "must_include": ["pricing.tax_breakdown", "tuple", "dict"],
+    "must_not_include": ["orders.calculate_total"],
+    "notes": "pricing.tax_breakdown has annotation tuple[float, float] and a docstring saying it returns a (subtotal, tax) tuple, but the body returns a dict literal.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-TR-03",
+    "category": "trap-specific",
+    "question": "Is legacy.discounts.apply_legacy_discount dead code?",
+    "must_include": ["apply_legacy_discount", "legacy/discounts.py", "zero"],
+    "must_not_include": [],
+    "notes": "The function exists but has zero callers and zero imports anywhere in the repository.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-TR-04",
+    "category": "trap-specific",
+    "question": "Which pinned requirement is never imported anywhere in the repository?",
+    "must_include": ["requests"],
+    "must_not_include": ["rich", "tabulate"],
+    "notes": "requests is pinned in requirements.txt but no Python file imports it.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-TR-05",
+    "category": "trap-specific",
+    "question": "Which method does AdminUser override from its ancestors?",
+    "must_include": ["is_admin"],
+    "must_not_include": [],
+    "notes": "AdminUser defines is_admin (True), grant and can. Only is_admin exists in an ancestor (User defines it returning False).",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-TR-06",
+    "category": "trap-specific",
+    "question": "How many functions are decorated with @log_call, and which are they?",
+    "must_include": ["4", "pricing.calculate_total", "OrderService.create_order", "validate_email", "dispatch_request"],
+    "must_not_include": ["notifications.send"],
+    "notes": "Exactly four: pricing.calculate_total, OrderService.create_order, validators.validate_email and Router.dispatch_request.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-TR-07",
+    "category": "trap-specific",
+    "question": "What is the inheritance chain from AdminUser to the root model?",
+    "must_include": ["AdminUser", "User", "BaseModel"],
+    "must_not_include": [],
+    "notes": "AdminUser -> User -> BaseModel. AdminUser overrides is_admin only.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-TR-08",
+    "category": "trap-specific",
+    "question": "Where is TAX_RATE overridden, and what value is used instead?",
+    "must_include": ["services/pricing.py", "0.07", "0.0825"],
+    "must_not_include": [],
+    "notes": "config.py defines TAX_RATE = 0.0825; pricing.calculate_total uses a literal default tax_rate=0.07. No other function overrides it.",
+    "verified_by": "ast"
+  },
+  {
+    "id": "GT-TR-09",
+    "category": "trap-specific",
+    "question": "Which function builds a validator using nested closures?",
+    "must_include": ["make_line_validator", "services/orders.py"],
+    "must_not_include": [],
+    "notes": "services/orders.py::make_line_validator returns validate, which defines the inner remember closure; this is the only two-level nested closure in production code.",
+    "verified_by": "ast"
+  }
+]

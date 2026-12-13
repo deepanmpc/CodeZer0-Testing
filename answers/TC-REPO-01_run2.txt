@@ -1,0 +1,12 @@
+I’m tracing the module entry point and its call chain in the current checkout.
+
+
+Ran 4 commands
+python -m smolagents works because of src/smolagents/__main__.py.
+
+It imports and calls main() from src/smolagents/cli.py:262:
+
+pythonfrom smolagents.cli import main
+
+main()
+That main() parses CLI arguments and calls run_smolagent(...).

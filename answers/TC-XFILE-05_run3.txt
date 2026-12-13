@@ -1,0 +1,7 @@
+OrderService is instantiated in:
+
+- shoplite/api/routes.py:34 — Router.__init__
+- shoplite/main.py:18 — build_demo_database
+- shoplite/main.py:32 — order_rows
+
+Each injects an InMemoryDatabase instance via OrderService(database).

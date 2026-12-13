@@ -1,0 +1,18 @@
+Where is InferenceClientModel defined, and which client dependency does its create_client method instantiate?
+I’ll trace the InferenceClientModel definition and its create_client implementation to identify the exact dependency and constructor call.
+
+
+Ran
+/bin/zsh -lc "rg -n \"class InferenceClientMode…
+
+Ran
+/bin/zsh -lc "sed -n '1615,1670p' src/smolagent…
+InferenceClientModel is defined in src/smolagents/models.py.
+
+Its create_client method imports and instantiates Hugging Face’s huggingface_hub.InferenceClient:
+
+pythonfrom huggingface_hub import InferenceClient
+return InferenceClient(**self.client_kwargs)
+Defined at models.py:1651.
+
+11s · 3.3k tokens · 2 tools

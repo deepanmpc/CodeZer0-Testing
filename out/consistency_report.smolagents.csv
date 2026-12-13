@@ -1,0 +1,16 @@
+TC-ID,Truth-ID,Repo,Runs,Passes,PassRate,Stability,FlipFlops,Flag
+TC-REPO-01,RT-04,smolagents,5,5,1.000,1.000,,
+TC-REPO-02,RT-03,smolagents,5,0,0.000,1.000,,
+TC-REPO-05,RT-01,smolagents,5,0,0.000,1.000,,
+TC-FILE-01,RT-08,smolagents,5,1,0.200,0.837,fact:agents.py; file:src/smolagents/agents.py; fn:initialize_system_prompt; missing-class:ToolCalli,inconsistent – investigate
+TC-FILE-02,RT-09,smolagents,5,0,0.000,1.000,,
+TC-FILE-05,RT-06,smolagents,5,5,1.000,1.000,,
+TC-XFILE-01,RT-12,smolagents,5,2,0.400,0.770,class:FinalAnswerStep; fact:finalanswerstep; fact:memory; file:src/smolagents/__init__.py,inconsistent – investigate
+TC-XFILE-02,RT-13,smolagents,5,3,0.600,0.925,fact:default_tools,inconsistent – investigate
+TC-XFILE-03,RT-14,smolagents,5,5,1.000,1.000,,
+TC-DEP-01,RT-16,smolagents,5,5,1.000,1.000,,
+TC-DEP-02,RT-17,smolagents,5,0,0.000,1.000,,
+TC-FUP-01,RT-18,smolagents,1,1,1.000,1.000,,
+TC-FUP-02,RT-19,smolagents,1,0,0.000,1.000,,
+TC-FUP-03,RT-20,smolagents,1,1,1.000,1.000,,
+TC-FUP-04,RT-08,smolagents,5,0,0.000,0.684,class:CodeAgent; class:ToolCallingAgent; fact:agents.py; fact:codeagent; fact:toolcallingagent; file:src/smolagents/agents.py; fn:initialize_system_prompt; missing-class:ToolCalli,

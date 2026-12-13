@@ -1,0 +1,6 @@
+ShopLite uses an in-memory, process-local store: InMemoryDatabase keeps users, orders, and the email index in Python dictionaries (_users, _orders, _user_ids_by_email) in shoplite/db.py.
+
+- main.py creates the store, seeds demo users, and adds a demo order.
+- Router creates one automatically if none is provided.
+- Data is lost when the process exits or reset() is called.
+- No external database is required. There is no SQLite, PostgreSQL, MySQL, MongoDB, or database driver configured; requirements.txt contains only general-purpose packages.

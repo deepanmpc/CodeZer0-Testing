@@ -1,0 +1,19 @@
+I’ll inspect the repository definitions and inheritance references, then report the exact file and classes.
+
+
+Ran
+/bin/zsh -lc "pwd && rg -n --hidden --glob '"'!…
+
+Ran
+/bin/zsh -lc "sed -n '450,485p;1205,1230p;1280,…
+Both Model and ApiModel are defined in src/smolagents/models.py:
+
+Model — line 469
+ApiModel(Model) — line 1218
+Classes that directly subclass ApiModel:
+
+LiteLLMModel — line 1293
+InferenceClientModel — line 1553
+OpenAIModel — line 1752
+AmazonBedrockModel — line 2071
+14s · 2.8k tokens · 2 tools

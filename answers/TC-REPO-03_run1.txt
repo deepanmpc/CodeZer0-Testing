@@ -1,0 +1,8 @@
+The ShopLite backend is organized into these top-level layers:
+
+- `config` — tax, shipping, and threshold constants
+- `models` — users, orders, and base model classes
+- `services` — pricing, order handling, and notifications
+- `api` — request routing and dispatch
+- `utils` — validation and logging helpers
+- `legacy` — older discount logic (currently unused)

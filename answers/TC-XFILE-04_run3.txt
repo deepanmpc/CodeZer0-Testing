@@ -1,0 +1,6 @@
+Three production modules call validate_email:
+- shoplite/api/routes.py
+- shoplite/models/user.py
+- shoplite/services/orders.py
+
+Tests and the validator definition were excluded.

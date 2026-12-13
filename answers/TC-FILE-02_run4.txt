@@ -1,0 +1,24 @@
+I’ll inspect the repository’s Model definition and its subclasses, then verify the exact fallback behavior from the source.
+
+
+Ran
+/bin/zsh -lc "git status --short && rg -n \"cla…
+
+Ran
+/bin/zsh -lc "sed -n '450,620p' src/smolagents/…
+Model.generate has this signature:
+
+pythondef generate(
+    self,
+    messages: list[ChatMessage],
+    stop_sequences: list[str] | None = None,
+    response_format: dict[str, str] | None = None,
+    tools_to_call_from: list[Tool] | None = None,
+    **kwargs,
+) -> ChatMessage
+It is not enforced via abc.abstractmethod. A subclass that omits generate can still be instantiated, but calling generate() (or the model via __call__) inherits the base implementation and raises:
+
+textNotImplementedError: This method must be implemented in child classes
+Source: models.py:570.
+
+14s

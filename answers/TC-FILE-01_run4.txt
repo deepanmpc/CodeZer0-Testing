@@ -1,0 +1,9 @@
+I’ll inspect the repository definitions for both classes and their inheritance.
+
+
+Ran 3 commands
+CodeAgent and ToolCallingAgent both inherit from MultiStepAgent (src/smolagents/agents.py).
+
+Yes, MultiStepAgent is abstract: it inherits from ABC and declares initialize_system_prompt() with @abstractmethod. Both concrete agents implement that method.
+
+15s · 34k tokens · 3 tools

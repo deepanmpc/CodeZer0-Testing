@@ -1,0 +1,19 @@
+’ll inspect the repository definitions and inheritance references, including the working tree so the answer reflects current files.
+
+
+Ran
+/bin/zsh -lc "pwd && rg -n --glob '*.py' '"'^(c…
+
+Ran
+/bin/zsh -lc "git status --short && rg -n --glo…
+Both Model and ApiModel are defined in src/smolagents/models.py:
+
+Model: line 469
+ApiModel: line 1218
+Classes that directly subclass ApiModel:
+
+LiteLLMModel
+InferenceClientModel
+OpenAIModel
+AmazonBedrockModel
+15s · 1.8k tokens · 2 tools

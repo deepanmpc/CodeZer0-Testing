@@ -1,0 +1,16 @@
+I’ll inspect the repository’s committed and working-tree code to locate Model, ApiModel, and every direct subclass.
+
+
+Ran
+/bin/zsh -lc "pwd && git status --short && rg -…
+Model and ApiModel are both defined in src/smolagents/models.py:
+
+Model — line 469
+ApiModel — line 1218
+Classes that directly subclass ApiModel:
+
+LiteLLMModel
+InferenceClientModel
+OpenAIModel
+AmazonBedrockModel
+10s · 1.2k tokens · 1 tool

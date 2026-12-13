@@ -1,0 +1,8 @@
+ShopLite stores data in an InMemoryDatabase (shoplite/db.py) using Python dictionaries for users, orders, and email lookups.
+
+- Data is process-local and held only in memory.
+- seed() loads three demo users; startup also creates a demo order.
+- Data is lost when the process exits or the database is reset.
+- No external database is required. requirements.txt contains no database driver, and the app has no network or external services.
+
+Relevant files: shoplite/db.py, shoplite/main.py.

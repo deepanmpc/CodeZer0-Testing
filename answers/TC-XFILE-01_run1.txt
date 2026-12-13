@@ -1,0 +1,11 @@
+I’ll search the repository’s working tree for imports of FinalAnswerStep, excluding package __init__.py files.
+
+
+Ran 4 commands
+Excluding __init__.py, these modules import FinalAnswerStep from the memory module:
+
+src/smolagents/agents.py
+src/smolagents/gradio_ui.py
+tests/test_agents.py
+tests/test_gradio_ui.py
+20s · 21k tokens · 4 tools

@@ -1,0 +1,8 @@
+I’ll inspect the repository’s agent class definitions and the current working tree to verify the answer.
+
+
+Ran 3 commands
+They share the MultiStepAgent base class. It is abstract because it inherits from ABC:
+
+pythonclass MultiStepAgent(ABC):
+See agents.py.

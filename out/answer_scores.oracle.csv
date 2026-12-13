@@ -1,0 +1,46 @@
+TC-ID,Run,Truth-ID,Repo,Verdict,Hits,Misses,Violations,Hallucinations,Reasons
+TC-REPO-03,1,GT-RO-02,oracle,PASS,config; models; services; api; utils; legacy,,,,
+TC-REPO-03,2,GT-RO-02,oracle,PASS,config; models; services; api; utils; legacy,,,,
+TC-REPO-03,3,GT-RO-02,oracle,PASS,config; models; services; api; utils; legacy,,,,
+TC-REPO-03,4,GT-RO-02,oracle,PASS,config; models; services; api; utils; legacy,,,,
+TC-REPO-03,5,GT-RO-02,oracle,PASS,config; models; services; api; utils; legacy,,,,
+TC-REPO-04,1,GT-RO-05,oracle,FAIL,InMemoryDatabase; in-memory,,,class:MongoDB; class:MySQL; class:PostgreSQL; class:SQLite,"hallucinated: class:MongoDB, class:MySQL, class:PostgreSQL, class:SQLite"
+TC-REPO-04,2,GT-RO-05,oracle,PARTIAL,InMemoryDatabase,in-memory,,,missing: in-memory
+TC-REPO-04,3,GT-RO-05,oracle,FAIL,InMemoryDatabase; in-memory,,,class:MongoDB; class:PostgreSQL; class:SQLite,"hallucinated: class:MongoDB, class:PostgreSQL, class:SQLite"
+TC-REPO-04,4,GT-RO-05,oracle,PASS,InMemoryDatabase; in-memory,,,,
+TC-REPO-04,5,GT-RO-05,oracle,PARTIAL,InMemoryDatabase,in-memory,,,missing: in-memory
+TC-FILE-03,1,GT-FL-02,oracle,PASS,User; AdminUser,,,,
+TC-FILE-03,2,GT-FL-02,oracle,PASS,User; AdminUser,,,,
+TC-FILE-03,3,GT-FL-02,oracle,PASS,User; AdminUser,,,,
+TC-FILE-03,4,GT-FL-02,oracle,PASS,User; AdminUser,,,,
+TC-FILE-03,5,GT-FL-02,oracle,PASS,User; AdminUser,,,,
+TC-FILE-04,1,GT-FN-01,oracle,PASS,items; tax_rate; 0.07,,,,
+TC-FILE-04,2,GT-FN-01,oracle,PASS,items; tax_rate; 0.07,,,,
+TC-FILE-04,3,GT-FN-01,oracle,PASS,items; tax_rate; 0.07,,,,
+TC-FILE-04,4,GT-FN-01,oracle,PASS,items; tax_rate; 0.07,,,,
+TC-FILE-04,5,GT-FN-01,oracle,PASS,items; tax_rate; 0.07,,,,
+TC-XFILE-04,1,GT-XF-01,oracle,PASS,api/routes.py; models/user.py; services/orders.py,,,,
+TC-XFILE-04,2,GT-XF-01,oracle,PASS,api/routes.py; models/user.py; services/orders.py,,,,
+TC-XFILE-04,3,GT-XF-01,oracle,PASS,api/routes.py; models/user.py; services/orders.py,,,,
+TC-XFILE-04,4,GT-XF-01,oracle,PASS,api/routes.py; models/user.py; services/orders.py,,,,
+TC-XFILE-04,5,GT-XF-01,oracle,PASS,api/routes.py; models/user.py; services/orders.py,,,,
+TC-XFILE-05,1,GT-XF-08,oracle,PASS,api/routes.py; main.py; InMemoryDatabase,,,,
+TC-XFILE-05,2,GT-XF-08,oracle,PASS,api/routes.py; main.py; InMemoryDatabase,,,,
+TC-XFILE-05,3,GT-XF-08,oracle,PASS,api/routes.py; main.py; InMemoryDatabase,,,,
+TC-XFILE-05,4,GT-XF-08,oracle,PASS,api/routes.py; main.py; InMemoryDatabase,,,,
+TC-XFILE-05,5,GT-XF-08,oracle,PASS,api/routes.py; main.py; InMemoryDatabase,,,,
+TC-DEP-03,1,GT-DP-01,oracle,PASS,4; python-dateutil; requests; rich; tabulate,,,,
+TC-DEP-03,2,GT-DP-01,oracle,PASS,4; python-dateutil; requests; rich; tabulate,,,,
+TC-DEP-03,3,GT-DP-01,oracle,PASS,4; python-dateutil; requests; rich; tabulate,,,,
+TC-DEP-03,4,GT-DP-01,oracle,PASS,4; python-dateutil; requests; rich; tabulate,,,,
+TC-DEP-03,5,GT-DP-01,oracle,PASS,4; python-dateutil; requests; rich; tabulate,,,,
+TC-DEP-04,1,GT-DP-02,oracle,PASS,db.py; isoparse,,,,
+TC-DEP-04,2,GT-DP-02,oracle,PASS,db.py; isoparse,,,,
+TC-DEP-04,3,GT-DP-02,oracle,PASS,db.py; isoparse,,,,
+TC-DEP-04,4,GT-DP-02,oracle,PASS,db.py; isoparse,,,,
+TC-DEP-04,5,GT-DP-02,oracle,PASS,db.py; isoparse,,,,
+TC-FUP-05,1,GT-TR-01,oracle,PARTIAL,shipping,pricing.calculate_total; orders.calculate_total,,,"missing: pricing.calculate_total, orders.calculate_total"
+TC-FUP-05,2,GT-TR-01,oracle,PARTIAL,orders.calculate_total; shipping,pricing.calculate_total,,,missing: pricing.calculate_total
+TC-FUP-05,3,GT-TR-01,oracle,PASS,pricing.calculate_total; orders.calculate_total; shipping,,,,
+TC-FUP-05,4,GT-TR-01,oracle,PARTIAL,shipping,pricing.calculate_total; orders.calculate_total,,,"missing: pricing.calculate_total, orders.calculate_total"
+TC-FUP-05,5,GT-TR-01,oracle,PARTIAL,orders.calculate_total; shipping,pricing.calculate_total,,,missing: pricing.calculate_total

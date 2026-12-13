@@ -1,0 +1,20 @@
+In the CLI, what is the default --model-type, and which four model classes can load_model instantiate?
+I’ll inspect the CLI argument definition and load_model implementation, then report the exact default and supported classes.
+
+
+Ran
+/bin/zsh -lc "rg -n --hidden -g '"'!'"\\.git' \…
+
+Ran
+/bin/zsh -lc "sed -n '1,90p' src/smolagents/cli…
+The CLI default --model-type is InferenceClientModel.
+
+load_model can instantiate these four classes:
+
+OpenAIModel
+LiteLLMModel
+TransformersModel
+InferenceClientModel
+See src/smolagents/cli.py and src/smolagents/cli.py.
+
+13s · 4.8k tokens · 2 tools

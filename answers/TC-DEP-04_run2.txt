@@ -1,0 +1,6 @@
+python-dateutil is used in shoplite/db.py:5:
+
+- Imports isoparse from dateutil.parser.
+- Uses it in InMemoryDatabase.seed() to parse demo users' ISO timestamps into created_at datetime values.
+
+It is pinned in requirements.txt:1.
