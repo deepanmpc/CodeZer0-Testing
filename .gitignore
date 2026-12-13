@@ -39,3 +39,6 @@ node_modules/
 .freebuff/
 .clipping/
 *.textClipping
+
+# Repository under test: clone locally, do not track third-party source
+test-repo/
