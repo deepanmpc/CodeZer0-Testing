@@ -1,0 +1,256 @@
+{
+  "answer_files_on_disk": 108,
+  "bugs_by_classification": {},
+  "bugs_by_severity": {},
+  "bugs_filed": 0,
+  "by_area_status": {
+    "DEP": {
+      "Not Run": 1,
+      "Pass": 3
+    },
+    "ERR": {
+      "Not Run": 4
+    },
+    "FILE": {
+      "Fail": 2,
+      "Pass": 3
+    },
+    "FUP": {
+      "Fail": 3,
+      "Pass": 2
+    },
+    "INS": {
+      "Not Run": 5
+    },
+    "REPO": {
+      "Fail": 3,
+      "Pass": 2
+    },
+    "USA": {
+      "Not Run": 2,
+      "Pass": 1
+    },
+    "XFILE": {
+      "Fail": 2,
+      "Pass": 3
+    }
+  },
+  "by_category": {
+    "cross-file": {
+      "FAIL": 0,
+      "PARTIAL": 5,
+      "PASS": 20,
+      "accuracy_pct": 80.0,
+      "runs": 25
+    },
+    "dependency": {
+      "FAIL": 5,
+      "PARTIAL": 0,
+      "PASS": 15,
+      "accuracy_pct": 75.0,
+      "runs": 20
+    },
+    "file / function": {
+      "FAIL": 1,
+      "PARTIAL": 8,
+      "PASS": 16,
+      "accuracy_pct": 64.0,
+      "runs": 25
+    },
+    "follow-up / consistency": {
+      "FAIL": 2,
+      "PARTIAL": 8,
+      "PASS": 3,
+      "accuracy_pct": 23.1,
+      "runs": 13
+    },
+    "repo overview": {
+      "FAIL": 2,
+      "PARTIAL": 12,
+      "PASS": 11,
+      "accuracy_pct": 44.0,
+      "runs": 25
+    }
+  },
+  "by_repo": {
+    "oracle": {
+      "FAIL": 2,
+      "PARTIAL": 6,
+      "PASS": 37,
+      "accuracy_pct": 82.2,
+      "runs": 45
+    },
+    "smolagents": {
+      "FAIL": 8,
+      "PARTIAL": 27,
+      "PASS": 28,
+      "accuracy_pct": 44.4,
+      "runs": 63
+    }
+  },
+  "cases_total": 36,
+  "consistency": {
+    "cases_scored_consistency": 24,
+    "cases_with_flipflops": [
+      "TC-FILE-01",
+      "TC-XFILE-01",
+      "TC-XFILE-02",
+      "TC-FUP-04",
+      "TC-REPO-03",
+      "TC-REPO-04",
+      "TC-FILE-04",
+      "TC-XFILE-04",
+      "TC-XFILE-05",
+      "TC-DEP-04",
+      "TC-FUP-05"
+    ],
+    "inconsistent_flagged": [
+      "TC-FILE-01",
+      "TC-XFILE-01",
+      "TC-XFILE-02",
+      "TC-REPO-04",
+      "TC-FUP-05"
+    ],
+    "mean_stability": 0.903
+  },
+  "hallucinated_run_rate_pct": 4.6,
+  "hallucinated_runs_by_tc": {
+    "TC-FILE-01": 1,
+    "TC-FUP-02": 1,
+    "TC-FUP-04": 1,
+    "TC-REPO-04": 2
+  },
+  "hallucinated_runs_total": 5,
+  "hallucination_mentions_total": 10,
+  "hallucinations_by_category": {
+    "file / function": 1,
+    "follow-up / consistency": 2,
+    "repo overview": 7
+  },
+  "overall_strict_accuracy_pct": 60.2,
+  "scenario_case_counts": {
+    "S1": 8,
+    "S2": 5,
+    "S3": 5,
+    "S4": 4,
+    "S5": 4,
+    "S6": 3,
+    "S7": 3,
+    "S8": 4
+  },
+  "scenario_status": {
+    "S1": {
+      "Not Run": 7,
+      "Pass": 1
+    },
+    "S2": {
+      "Fail": 3,
+      "Pass": 2
+    },
+    "S3": {
+      "Fail": 2,
+      "Pass": 3
+    },
+    "S4": {
+      "Fail": 2,
+      "Pass": 2
+    },
+    "S5": {
+      "Not Run": 1,
+      "Pass": 3
+    },
+    "S6": {
+      "Fail": 1,
+      "Pass": 2
+    },
+    "S7": {
+      "Fail": 2,
+      "Pass": 1
+    },
+    "S8": {
+      "Not Run": 4
+    }
+  },
+  "scored_runs": 108,
+  "status": {
+    "Fail": 10,
+    "Not Run": 12,
+    "Pass": 14
+  },
+  "tc_repo": {
+    "TC-DEP-01": "smolagents",
+    "TC-DEP-02": "smolagents",
+    "TC-DEP-03": "oracle",
+    "TC-DEP-04": "oracle",
+    "TC-ERR-01": "n/a",
+    "TC-ERR-02": "n/a",
+    "TC-ERR-03": "n/a",
+    "TC-ERR-04": "n/a",
+    "TC-FILE-01": "smolagents",
+    "TC-FILE-02": "smolagents",
+    "TC-FILE-03": "oracle",
+    "TC-FILE-04": "oracle",
+    "TC-FILE-05": "smolagents",
+    "TC-FUP-01": "smolagents",
+    "TC-FUP-02": "smolagents",
+    "TC-FUP-03": "smolagents",
+    "TC-FUP-04": "smolagents",
+    "TC-FUP-05": "oracle",
+    "TC-INS-01": "n/a",
+    "TC-INS-02": "n/a",
+    "TC-INS-03": "n/a",
+    "TC-INS-04": "n/a",
+    "TC-INS-05": "n/a",
+    "TC-REPO-01": "smolagents",
+    "TC-REPO-02": "smolagents",
+    "TC-REPO-03": "oracle",
+    "TC-REPO-04": "oracle",
+    "TC-REPO-05": "smolagents",
+    "TC-USA-01": "n/a",
+    "TC-USA-02": "n/a",
+    "TC-USA-03": "n/a",
+    "TC-XFILE-01": "smolagents",
+    "TC-XFILE-02": "smolagents",
+    "TC-XFILE-03": "smolagents",
+    "TC-XFILE-04": "oracle",
+    "TC-XFILE-05": "oracle"
+  },
+  "tc_status": {
+    "TC-DEP-01": "Pass",
+    "TC-DEP-02": "Not Run",
+    "TC-DEP-03": "Pass",
+    "TC-DEP-04": "Pass",
+    "TC-ERR-01": "Not Run",
+    "TC-ERR-02": "Not Run",
+    "TC-ERR-03": "Not Run",
+    "TC-ERR-04": "Not Run",
+    "TC-FILE-01": "Fail",
+    "TC-FILE-02": "Fail",
+    "TC-FILE-03": "Pass",
+    "TC-FILE-04": "Pass",
+    "TC-FILE-05": "Pass",
+    "TC-FUP-01": "Pass",
+    "TC-FUP-02": "Fail",
+    "TC-FUP-03": "Pass",
+    "TC-FUP-04": "Fail",
+    "TC-FUP-05": "Fail",
+    "TC-INS-01": "Not Run",
+    "TC-INS-02": "Not Run",
+    "TC-INS-03": "Not Run",
+    "TC-INS-04": "Not Run",
+    "TC-INS-05": "Not Run",
+    "TC-REPO-01": "Pass",
+    "TC-REPO-02": "Fail",
+    "TC-REPO-03": "Pass",
+    "TC-REPO-04": "Fail",
+    "TC-REPO-05": "Fail",
+    "TC-USA-01": "Pass",
+    "TC-USA-02": "Not Run",
+    "TC-USA-03": "Not Run",
+    "TC-XFILE-01": "Fail",
+    "TC-XFILE-02": "Fail",
+    "TC-XFILE-03": "Pass",
+    "TC-XFILE-04": "Pass",
+    "TC-XFILE-05": "Pass"
+  }
+}
