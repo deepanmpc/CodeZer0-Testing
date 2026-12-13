@@ -1,243 +1,89 @@
-# Code0 QA Assessment Toolkit
+# Code0 QA Assessment: Software Test Engineer Intern (Frigga Cloud Labs)
 
-Supporting tooling and documents for a 72-hour Software Test Engineer intern assessment (Frigga Cloud).
-The **product under test is the Code0 VS Code extension**, an AI assistant that explains and
-investigates a code repository. The repositories cloned here are **test environments only**: every
-finding is about Code0, never about the repository under test.
+Prepared by **Deepan Chandrasekaran** · [github.com/deepanmpc](https://github.com/deepanmpc) · [LinkedIn](https://www.linkedin.com/in/deepanmpc) · 2300032731cse3@gmail.com
+Date submitted: 2026-12-13 · Tested: **Code0 VS Code extension v2.3.2** on macOS 27.2.1 arm64, VS Code 1.145.0
 
-> **Honesty rule.** No agent can run Code0. Test results, bugs, screenshots, timings and Code0
-> behaviour are entered only by the author after real execution. Generated files ship with
-> Actual Result / Status / evidence fields empty or `Not Run`.
+This repository is my submission for the Practical QA Assessment. **The product under test is Code0.** The repositories I opened in VS Code are test environments only; every finding below is about Code0, not about those repositories.
 
-## Purpose
+## Where to find everything
 
-- Host the oracle repo (planted ground truth) and real-repo ground truth.
-- Build and validate the test-case workbook, score Code0 answers, and assemble reports.
-- Support, not replace, the manual execution protocol in `docs/test-protocol.md`.
+| Required item | Location |
+|---|---|
+| Environment and setup report | [submission/Environment_and_Setup_Report.md](submission/Environment_and_Setup_Report.md) · Word source: [submission/docx/01_Environment_and_Setup_Report.docx](submission/docx/01_Environment_and_Setup_Report.docx) — convert to PDF in Word or Google Docs |
+| Test cases workbook (Excel) and Google Sheet | [submission/QA_Workbook.xlsx](submission/QA_Workbook.xlsx) · Google Sheet: upload this file to Google Sheets, set "Anyone with the link: Viewer", and paste the link here — no shared Sheet link exists yet |
+| Scenario coverage matrix | [submission/Coverage_Matrix.md](submission/Coverage_Matrix.md) · sheet "Coverage Matrix" in the workbook (blank at audit date; the markdown file is the recomputed count) · also in the final report |
+| Individual bug reports | [submission/Bug_Reports_Index.md](submission/Bug_Reports_Index.md) · detail: [docs/bugs/BUG-001_safari-signin.md](docs/bugs/BUG-001_safari-signin.md) |
+| Screenshots and recordings | [evidence/](evidence/) · index: [submission/Evidence_Index.md](submission/Evidence_Index.md) |
+| Code0 usage reflection (examples) | [submission/Code0_Usage_Reflection.md](submission/Code0_Usage_Reflection.md) · Word source: [submission/docx/06_Code0_Usage_Reflection.docx](submission/docx/06_Code0_Usage_Reflection.docx) |
+| Final QA report with analysis | [submission/Final_Report.md](submission/Final_Report.md) · Word source: [submission/docx/07_Final_QA_Report.docx](submission/docx/07_Final_QA_Report.docx) |
+| GitHub repository used as test environment | [huggingface/smolagents @ cc4678498680a31d22755137c40b4d62e78c2ff1](https://github.com/huggingface/smolagents/tree/cc4678498680a31d22755137c40b4d62e78c2ff1) (pinned commit; see PINNED_COMMIT.txt) |
 
-## Requirements
+Audit trail: [email traceability](docs/EMAIL_TRACEABILITY.md) · [evidence audit](docs/S4_EVIDENCE_AUDIT.md) · [test-case and bug review](docs/S3_REVIEW.md) · [analysis](docs/ANALYSIS.md) · [charts](docs/charts/accuracy_by_category.png)
 
-- Python 3.11+
-- VS Code plus the Code0 extension installed and authenticated **by the author** for manual testing
+## Results at a glance
 
-## Setup
+All numbers are produced by `tools/` from the workbook and answer files. Nothing here is typed by hand.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+| Metric | Value |
+|---|---|
+| Test cases | 36 (Pass 14 · Fail 10 · Blocked 0 · Not Run 12) |
+| Scenarios covered | 8 of 8 (S1 8 · S2 5 · S3 5 · S4 4 · S5 4 · S6 3 · S7 3 · S8 4 cases; see Coverage Matrix) |
+| Confirmed defects | 0 (S1 0 · S2 0 · S3 0 · S4 0) |
+| Usability improvements / feature requests / observations | 0 / 0 / 0 filed — BUG-001 is an observation and defect candidate, not filed (1/5 reproduction) |
+| AI-answer accuracy against ground truth (5 runs per question) | 60.2% strict scorer PASS (108 runs: oracle repo 82.2%, real repo 44.4%) |
+| Answer consistency across runs | 90.3% mean stability (5 cases flagged inconsistent) |
+| Hallucinated file/function references | 5 of 108 runs (4.6%, 10 mentions; TC-REPO-04 2, TC-FILE-01 1, TC-FUP-02 1, TC-FUP-04 1) |
+
+### Top findings
+1. **BUG-001 (candidate, not filed)**: Safari sign-in shows success ("CodeZero is all set.") but the Code0 panel stays signed out; copying the link into Brave works. Reproduces 1/5 so far; severity not assigned (draft: S2/P2 if confirmed at 3/5). → [report detail](docs/bugs/BUG-001_safari-signin.md)
+2. **TC-XFILE-01**: cross-file answers name the right production modules but also list `tests/test_agents.py` and `tests/test_gradio_ui.py` in 5/5 runs although the scope was production modules only. → [review](docs/S3_REVIEW.md)
+3. **TC-FILE-01**: correct shared base class (`MultiStepAgent`, abstract via `ABC`) in 5/5 runs, but the defining file `agents.py` is cited in only 1/5 runs. → [review](docs/S3_REVIEW.md)
+
+The other 7 Fail cases are documented scorer artefacts or strict-string
+wording issues, not Code0 defects — see [docs/ANALYSIS.md §7](docs/ANALYSIS.md).
+
+## What was tested
+
+The eight scenarios from the brief: installation and onboarding, repository understanding, file and function investigation, cross-file and module investigation, dependency and relationship investigation, repeated and follow-up questions, response consistency and accuracy against the source, and error handling and recovery. Each has at least 3 test cases (S1 8, S6/S7 3 each) with expected result, actual result and status. Retesting and regression results are in the "Retest & Regression" sheet.
+
+## Method
+
+- **Manual execution** of every case from stated preconditions, with screenshots or recordings. Answer-based cases were asked **5 times** (new chat each time) and saved in `answers/`.
+- **Ground truth.** A small planted-facts project (`oracle-repo`, also published at [code0-oracle-repo](https://github.com/deepanmpc/code0-oracle-repo)) with provable answers, plus author-verified facts for the real repository (`real-truth/`). Answers are scored by `tools/score_answers.py`; a failing score is only a candidate finding until I confirm it against the source.
+- **Bug rule.** A defect is reported only if it reproduces (at least 3 of 5 attempts, or deterministically) and contradicts evidence. Other oddities are logged as observations, usability improvements or feature requests.
+- **Automation.** UI automation was assessed in [docs/automation-feasibility.md](docs/automation-feasibility.md) and not used: the CDP spike was not run, so no claim is made that Code0's UI is automatable. What did run: the non-UI harness (`tools/h2_workflow.py`), the scorer, the consistency report, and the analysis and check scripts.
+- **AI-assisted tooling.** An AI coding assistant (Freebuff/Codebuff agents) helped build and document the supporting scripts in `tools/` and check the submission; it cannot run Code0, and I did not use Code0 to build these tools. All test execution, evidence and bug decisions were done by me.
+
+## Reproduce the analysis
+
+```
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+python tools/check_submission.py      # completeness check of the workbook
+python tools/analysis.py              # recomputes every number above
 ```
 
-Optional UI automation only, after the CDP spike succeeds:
+Tool reference and per-tool commands: [docs/TOOLS.md](docs/TOOLS.md).
 
-```bash
-playwright install chromium
+## Repository map
+
+```
+submission/   reviewer-facing deliverables (workbook, reports, bug reports)
+evidence/     screenshots and recordings, named TC-AREA-NN_stepN / BUG-NNN_reproN
+answers/      raw Code0 answers per run (<TC-ID>_run<N>.txt)
+docs/         environment, protocol, severity rubric, analysis, reflection
+tools/        scoring, verification and reporting scripts
+oracle-repo/  planted-facts test project (ground truth)
+real-truth/   author-verified facts for the real test repository
 ```
 
-## Lint and tests
+The cloned repository under test is **not** stored here; clone it with the commands in `PINNED_COMMIT.txt`.
 
-```bash
-ruff check .
-pytest -q
-```
+## Known gaps (stated plainly)
 
-Tests cover the oracle fixture, the real-truth verifier, the oracle verifier, answer
-scoring, the consistency report, and the non-UI H2 harness. Code0 itself is never
-run by tests.
-
-## Documentation
-
-- `QA_AGENTS.md` - single source of truth for this project
-- `docs/severity-rubric.md` - S1-S4 / P1-P3 definitions, Code0 examples, Defect-vs-Observation decision tree
-- `docs/bug-template.md` - per-bug markdown template with field guidance
-- `docs/test-protocol.md` - manual execution checklist, 5-run procedure, evidence naming, repro-3x rule
-- `docs/environment.md` - environment form (filled once by the author)
-- `docs/code0-reflection.md` - 3-5 example reflection template
-- `docs/automation-feasibility.md` - CDP spike decision record (pending)
-- `notes.md` - running scratch file for odd observations
-
-## How to run each tool
-
-> Headings marked pending are not implemented yet; implemented tools include exact commands.
-
-### tools/draft_real_truth.py
-
-Scans `test-repo/src/smolagents` with `ast`/`pathlib` and writes candidate classes, public
-functions, internal import edges, approximate callers and largest files to
-`real-truth/REAL_TRUTH.draft.json`. Every candidate is marked `verified_by: "draft"`; nothing is
-verified by this tool.
-
-```bash
-python tools/draft_real_truth.py
-```
-
-### tools/verify_real_truth.py
-
-Proves AST-checkable `real-truth/REAL_TRUTH.json` facts and requires the author's `path:line`
-evidence for every question. It fails until the final truth file exists with complete evidence.
-
-```bash
-python tools/verify_real_truth.py
-```
-
-### tools/generate_oracle.py
-
-Documentation pending implementation.
-
-### tools/verify_oracle.py
-
-Proves every `"verified_by": "ast"` entry in `oracle-repo/GROUND_TRUTH.json` against the actual
-`shoplite` source with AST analysis, validates the JSON metadata (counts, categories, unique ids,
-`must_not_include` coverage), and lists manual facts for author review. It fails with exit code 1
-on any mismatch.
-
-```bash
-python tools/verify_oracle.py
-```
-
-### tools/build_workbook.py
-
-Documentation pending implementation.
-
-### tools/validate_workbook.py
-
-Documentation pending implementation.
-
-### tools/score_answers.py
-
-Scores saved answers against the verified truth file selected by the mapping's
-`repo` column. It reports must-include hits/misses, must-not-include violations,
-and hallucinated file/function/class references. Unknown references are checked
-against the target repo with filesystem and AST indexes. A FAIL is a **candidate
-finding**; the author confirms it before filing a bug.
-
-Answer files are named `answers/<TC-ID>_run<N>.txt`. The mapping is
-`answers/mapping.csv`:
-
-```csv
-TC-ID,GT-ID or RT-ID,repo
-TC-REPO-01,GT-XF-05,oracle
-TC-REPO-02,GT-XF-05,oracle
-```
-
-`repo` is `oracle` or `smolagents`; GT ids require `oracle`, RT ids require
-`smolagents`. For a single-repo mapping, `--repo-path` overrides that repo root.
-For mixed mappings, use `--oracle-repo-path` and `--real-repo-path` instead.
-
-```bash
-python tools/score_answers.py --answers answers
-python tools/score_answers.py --repo-path oracle-repo --answers answers
-```
-
-Run the checked-in synthetic fixture (clearly not real Code0 output). If `answers/`
-is still empty, the scorer also falls back to this fixture with a warning so the
-CLI can be smoke-tested before the first real runs exist:
-
-```bash
-python tools/score_answers.py \
-  --repo-path oracle-repo \
-  --answers tests/fixtures/answers \
-  --csv out/answer_scores.csv
-```
-
-Example fixture output is synthetic:
-
-```text
-TC-REPO-01  PASS   3 hits, 0 misses, 0 violations, 0 hallucinations
-TC-REPO-02  FAIL   2 hits, 1 miss, 0 violations, 2 hallucinations
-TC-XFILE-01 PARTIAL 2 hits, 1 miss, 0 violations, 0 hallucinations
-```
-
-The CSV is `out/answer_scores.csv` by default. `python tools/score_answers.py
---help` lists every override.
-
-### tools/consistency_report.py
-
-For each test case with repeated runs, reports pass-rate (`x/N`), facts that
-appear in some runs but not others (flip-flops), and average Jaccard similarity
-of the extracted fact sets. Pass rates from 20% through 80% are flagged
-`inconsistent – investigate` as a candidate finding for author review.
-
-```bash
-python tools/consistency_report.py --answers answers
-python tools/consistency_report.py \
-  --repo-path oracle-repo \
-  --answers tests/fixtures/answers \
-  --csv out/consistency_report.csv
-```
-
-The CSV is `out/consistency_report.csv` by default.
-
-### tools/h2_workflow.py
-
-Automates the non-UI parts of the manual campaign: setup readiness, the answer-run
-plan, answer-file completeness, scoring, consistency, and candidate-finding
-artifacts. It **never runs Code0 and never records a test result**; all Code0
-execution, evidence, status decisions, and bug confirmations remain author tasks.
-
-```bash
-python tools/h2_workflow.py status
-python tools/h2_workflow.py status --json
-python tools/h2_workflow.py plan
-python tools/h2_workflow.py check
-python tools/h2_workflow.py check --strict
-python tools/h2_workflow.py score
-```
-
-`status` checks the pin/environment records, `test-repo` pin, workbook counts, and
-answer progress. It reports setup blockers first; it does not fill anything in.
-
-`plan` writes two author-facing artifacts:
-
-- `out/h2_answer_plan.csv` - 108 rows covering the 24 answer-scored cases, their
-  batch, question, truth ID, required run number, and expected answer path.
-- `out/h2_manual_plan.csv` - the 12 repo-independent manual cases in execution
-  order.
-
-`check` verifies the expected `answers/<TC-ID>_run<N>.txt` files, reporting
-missing, empty, duplicate, and unexpected runs. `--strict` exits 1 when the answer
-set is incomplete.
-
-`score` scores whatever answer files exist and writes
-`out/answer_scores.oracle.csv`, `out/answer_scores.smolagents.csv`, the matching
-`out/consistency_report.*.csv` files, and `out/h2_candidate_findings.md`.
-Candidate findings are not confirmed bugs. When no answer files exist, `score`
-reports that nothing was scored and does not use the synthetic fixture fallback.
-
-All subcommands accept `--workbook`, `--answers`, `--mapping` (repeatable),
-`--out-dir`, `--pin`, `--environment`, `--test-repo`, `--oracle-repo`, and
-`--evidence` overrides. Run `python tools/h2_workflow.py <command> --help` for
-details.
-
-### tools/build_bug_reports.py
-
-Documentation pending implementation.
-
-### tools/build_final_report.py
-
-Documentation pending implementation.
-
-## Manual workflow in one line
-
-Record the environment once, execute a case from its stated preconditions, capture evidence, run
-AI-answer cases five times (new chat per run) and save each answer, fill Actual/Status, and on a
-failure reproduce three more times before filing a bug.
-
-## Repository layout
-
-```text
-.
-├─ QA_AGENTS.md  README.md  notes.md  PINNED_COMMIT.txt
-├─ requirements.txt  pyproject.toml  .gitignore
-├─ docs/
-├─ oracle-repo/          # published at https://github.com/deepanmpc/code0-oracle-repo
-├─ test-repo/            # GITIGNORED clone of the real test repo
-├─ real-truth/
-├─ tools/
-├─ tests/fixtures/        # synthetic, non-Code0 answer fixtures
-├─ answers/              # contents gitignored; folder kept
-├─ evidence/
-├─ automation/
-├─ pipelines/
-└─ out/                  # generated artifacts
-```
+- 12 cases are still Not Run, including all 4 error-handling cases and all 5 installation cases. Run them, or mark them Blocked with a written reason.
+- 0 bugs are filed. BUG-001 needs 3 more reproduction attempts before filing; if it does not reach 3/5, close it as an observation.
+- The workbook "Coverage Matrix" sheet and "Retest & Regression" sheet are blank; recomputed counts are in `submission/Coverage_Matrix.md`. No fix was applied to retest against.
+- No PDFs and no shared Google Sheet link yet. The `.xlsx` and `.docx` sources above are the reviewer copies; convert and upload before sending.
+- Screenshots in `evidence/` show my email in the Code0 profile panel; redaction decision is open (see `docs/S4_EVIDENCE_AUDIT.md`).
+- `test-repo/` is currently tracked in git (135 files). Removing it from tracking is proposed and waiting for the author's decision. Until then, re-clone it with the commands in `PINNED_COMMIT.txt`.

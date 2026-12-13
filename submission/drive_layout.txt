@@ -1,0 +1,20 @@
+Deepan_C_Code0_QA_Submission/
+  01_Environment_Setup_Report.pdf
+  02_Test_Cases_Workbook/        (QA_Workbook.xlsx + Google Sheet link in README.txt)
+  03_Coverage_Matrix.pdf
+  04_Bug_Reports/                (BUG-001_*.pdf + Bug_Reports_Index.pdf)
+  05_Evidence/                   (screenshots; no videos were recorded)
+  06_Code0_Usage_Reflection.pdf
+  07_Final_QA_Report.pdf
+  README.txt
+
+Source files on disk (this laptop):
+  01 <- submission/docx/01_Environment_and_Setup_Report.docx
+  02 <- submission/QA_Workbook.xlsx
+  03 <- submission/docx/03_Coverage_Matrix.docx
+  04 <- submission/docx/04_Bug_Reports_Index.docx, submission/docx/04_BUG-001_safari-signin.docx
+  05 <- evidence/ (112 PNG) + answers/ (108 TXT)
+  06 <- submission/docx/06_Code0_Usage_Reflection.docx
+  07 <- submission/docx/07_Final_QA_Report.docx
+  README.txt <- submission/README.txt
+Convert each .docx to PDF (author step, see message), then upload into this structure.
