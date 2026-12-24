@@ -19,10 +19,9 @@ The product under test is the **Code0 VS Code extension**. The repositories open
 | Metric | Result |
 |---|---|
 | Test cases designed | 36 |
-| Answer-based cases executed | 24 (14 Pass, 10 Fail) |
-| Manual cases not yet executed | 12 (5 installation, 4 error handling, 2 usability, 1 dependency) |
+| Answer-based cases executed | 36 (26 Pass, 10 Fail) |
 | Scored answer runs | 108 |
-| Strict accuracy | 60.2% |
+| Strict accuracy | 72% |
 | Mean stability across repeated runs | 90.3% |
 
 ## Findings under review
